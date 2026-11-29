@@ -25,8 +25,13 @@ const c = content[lang].quickstart;
           <div>
             <h3>{s.title}</h3>
             <p>{s.body}</p>
-            {s.codes.map((code) => (
-              <pre class="codeblock"><span class="p">$</span> {code}</pre>
+            {s.codes.map((code, index) => (
+              <>
+                {index > 0 && s.codeJoin === 'or' && (
+                  <div class="code-or">{lang === 'zh' ? '或' : 'or'}</div>
+                )}
+                <pre class="codeblock"><span class="p">$</span> {code}</pre>
+              </>
             ))}
           </div>
         </div>
@@ -39,4 +44,5 @@ const c = content[lang].quickstart;
   .desktop-start { margin-bottom: 28px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
   .desktop-start h3 { margin: 0 0 8px; font-size: 18px; }
   .desktop-start > p { margin: 0 0 16px; color: var(--muted); }
+  .code-or { margin: 6px 0; color: var(--muted); font-size: 13px; }
 </style>

@@ -26,6 +26,8 @@ export interface Step {
   title: string;
   body: string;
   codes: string[];
+  /** Render "or" between command alternatives instead of stacking them. */
+  codeJoin?: 'or';
 }
 
 export interface FaqItem {
@@ -124,8 +126,9 @@ const zh = {
     steps: [
       {
         title: '安装 CLI',
-        body: 'CLI 在 macOS 可用 Homebrew、Linux 可用一键脚本；Windows 从 Releases 下载 CLI 的 .zip。桌面版需单独下载。',
-        codes: ['brew install getan/tap/golder', SITE.installCmd],
+        body: 'CLI 推荐用一键脚本（macOS / Linux）：同一份脚本，缺失时顺带装好 ripgrep，并在 Linux 上检查 bubblewrap。也可以用 Homebrew。Windows 不能运行 sh：CLI 从 Releases 下载 .zip，解压后把 golder.exe 放进 PATH；或者直接用桌面版安装包，它已内置 ripgrep。',
+        codes: [SITE.installCmd, 'brew install getan/tap/golder'],
+        codeJoin: 'or',
       },
       {
         title: '配置凭证',
@@ -290,8 +293,9 @@ const en = {
     steps: [
       {
         title: 'Install the CLI',
-        body: 'Use Homebrew on macOS or the one-line script on Linux; Windows users can download the CLI .zip from Releases. The desktop app is a separate download.',
-        codes: ['brew install getan/tap/golder', SITE.installCmd],
+        body: 'The one-line script is the recommended CLI install on macOS and Linux: one script for both, and it installs ripgrep when missing and checks bubblewrap on Linux. Homebrew works too. Windows cannot run the script: download the CLI .zip from Releases and put golder.exe on PATH, or install the desktop app, whose package already bundles ripgrep.',
+        codes: [SITE.installCmd, 'brew install getan/tap/golder'],
+        codeJoin: 'or',
       },
       {
         title: 'Configure a credential',
