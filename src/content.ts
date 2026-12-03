@@ -11,6 +11,7 @@ export const SITE = {
   issues: 'https://github.com/getan/golder/issues',
   changelog: 'https://github.com/getan/golder/blob/master/CHANGELOG.md',
   siteRepo: 'https://github.com/getan/golder-site',
+  contactEmail: 'getanhkhappy@163.com',
   // install.sh 由 CI 从主仓库镜像到本站（同一份源码，脚本自带 sha256 校验）；
   // 站点域名对大陆网络更友好，raw.githubusercontent.com 时常不可达。
   installCmd: 'curl -fsSL https://golder-cli.pages.dev/install.sh | sh',
@@ -60,6 +61,11 @@ const zh = {
     ctaSecondary: '在 GitHub 上看源码',
     ctaDesktop: '下载桌面版',
     ctaAndroid: '下载 Android APK',
+    starOffer: {
+      repoLink: '给 Golder 点个 GitHub Star',
+      emailPrompt: '，把截图发到',
+      reply: '。收到后，我会通过邮件免费赠送你一个可使用一个月的 OpenCode Go Key。',
+    },
     installHint: '这是 CLI 安装命令；桌面版请点击上方按钮选择。浏览器功能可使用本机安装的 Chrome 或 Chromium。',
     guiAlt: 'Golder GUI 实际界面：项目与会话导航、Agent 对话和应用内架构图预览',
     guiCaption: '桌面版实际界面：项目、会话、Agent 对话与 SVG 预览。',
@@ -227,6 +233,11 @@ const en = {
     ctaSecondary: 'Source on GitHub',
     ctaDesktop: 'Download desktop app',
     ctaAndroid: 'Download Android APK',
+    starOffer: {
+      repoLink: 'Star Golder on GitHub',
+      emailPrompt: ' and email a screenshot showing your star to ',
+      reply: '. I’ll reply with a free OpenCode Go key you can use for one month.',
+    },
     installHint: 'This command installs the CLI; use the button above to choose the desktop app. Browser features can use an installed Chrome or Chromium.',
     guiAlt: 'Golder GUI showing project and chat navigation, an Agent conversation and an architecture diagram preview',
     guiCaption: 'Golder GUI: projects, sessions, an Agent conversation and an in-app SVG preview.',

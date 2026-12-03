@@ -9,6 +9,11 @@ const c = content[lang].hero;
 const copyLabel = lang === 'zh' ? '复制' : 'Copy';
 const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 ---
+<aside class="star-offer">
+  <div class="wrap">
+    <p><a href={SITE.repo}>{c.starOffer.repoLink}</a>{c.starOffer.emailPrompt}<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>{c.starOffer.reply}</p>
+  </div>
+</aside>
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow">{c.eyebrow}</div>
@@ -60,4 +65,18 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 </script>
 
 <style>
+  .star-offer {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    font-size: 15px;
+    text-align: center;
+  }
+  .star-offer p {
+    margin: 0;
+  }
+  .star-offer a {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
 </style>
