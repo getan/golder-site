@@ -12,6 +12,7 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 <aside class="star-offer">
   <div class="wrap">
     <p><a href={SITE.repo}>{c.starOffer.repoLink}</a>{c.starOffer.emailPrompt}<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>{c.starOffer.reply}</p>
+    <p class="quota-note">{c.starOffer.quotaNote}</p>
   </div>
 </aside>
 <section class="hero">
@@ -74,6 +75,9 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
   }
   .star-offer p {
     margin: 0;
+  }
+  .star-offer .quota-note {
+    margin-top: 4px;
   }
   .star-offer a {
     text-decoration: underline;
