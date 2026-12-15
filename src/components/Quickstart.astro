@@ -11,8 +11,11 @@ const c = content[lang].quickstart;
 ---
 <section id="quickstart">
   <div class="wrap">
-    <h2>{c.title}</h2>
-    <p class="section-sub">{c.sub}</p>
+    <div class="section-head">
+      <p class="kicker">{c.kicker}</p>
+      <h2>{c.title}</h2>
+      <p class="section-sub">{c.sub}</p>
+    </div>
     <div class="desktop-start">
       <h3>{c.desktopTitle}</h3>
       <p>{c.desktopBody}</p>
@@ -39,10 +42,3 @@ const c = content[lang].quickstart;
     </div>
   </div>
 </section>
-
-<style>
-  .desktop-start { margin-bottom: 28px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
-  .desktop-start h3 { margin: 0 0 8px; font-size: 18px; }
-  .desktop-start > p { margin: 0 0 16px; color: var(--muted); }
-  .code-or { margin: 6px 0; color: var(--muted); font-size: 13px; }
-</style>

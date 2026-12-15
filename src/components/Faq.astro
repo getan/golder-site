@@ -11,10 +11,13 @@ const issueWord = lang === 'zh' ? '提 issue' : 'open an issue';
 ---
 <section id="faq">
   <div class="wrap faq">
-    <h2>{c.title}</h2>
-    <p class="section-sub">
-      {c.sub} <a href={SITE.issues} rel="noopener">{issueWord} ↗</a>
-    </p>
+    <div class="section-head">
+      <p class="kicker">{c.kicker}</p>
+      <h2>{c.title}</h2>
+      <p class="section-sub">
+        {c.sub} <a href={SITE.issues} rel="noopener">{issueWord} ↗</a>
+      </p>
+    </div>
     {c.items.map((item) => (
       <details>
         <summary>{item.q}</summary>

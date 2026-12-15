@@ -59,6 +59,7 @@ const zh = {
     demo: '演示',
     architecture: '架构',
     faq: 'FAQ',
+    download: '下载',
     github: 'GitHub',
     switch: 'English',
   },
@@ -85,6 +86,7 @@ const zh = {
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
   },
   highlights: {
+    kicker: 'WHY GOLDER',
     title: '与其他 agent 不同的地方',
     sub: '原生多端、同屏工作区、Manager 模式与插件应用生态。',
     items: [
@@ -97,6 +99,7 @@ const zh = {
     ] as Feature[],
   },
   features: {
+    kicker: 'DETAILS',
     title: '更多特色',
     sub: '这些细节让日常使用更顺手。',
     items: [
@@ -107,6 +110,7 @@ const zh = {
     ] as Feature[],
   },
   ecosystem: {
+    kicker: 'ECOSYSTEM',
     title: '扩展与应用生态',
     sub: '第一方 helper 与 golder-extras 第三方应用都按普通 MCP/CLI 来源接入，来源显式信任，调用仍过同一审批门。',
     helpersTitle: '第一方 helper',
@@ -131,6 +135,7 @@ const zh = {
     managerHref: `${SITE.repo}/blob/master/docs/golder-manager.md`,
   },
   architecture: {
+    kicker: 'UNDER THE HOOD',
     title: '架构与演示',
     sub: '看清桌面、Android、终端、模型、工具和权限边界的关系。',
     alt: 'Golder 系统架构图：GUI、Android、终端与 CLI 连接 Agent 运行时、模型、工具、Android CI、Android App 控制和安全边界',
@@ -153,6 +158,7 @@ const zh = {
     link: '查看主仓库文档',
   },
   quickstart: {
+    kicker: 'QUICKSTART',
     title: '三步上手',
     sub: '桌面版和 CLI 分开安装；下面是两种入口。',
     desktopTitle: '先试试 Golder GUI',
@@ -185,6 +191,7 @@ const zh = {
     ] as Step[],
   },
   faq: {
+    kicker: 'FAQ',
     title: '常见问题',
     sub: '还有别的问题？到 GitHub 提 issue。',
     items: [
@@ -224,8 +231,10 @@ const zh = {
   },
   footer: {
     license: 'MIT License',
+    tagline: '用 Go 编写的开源 AI 编码助手。',
     siteSource: '本站源码',
     mainRepo: '主仓库',
+    extras: '插件生态',
     issues: '问题反馈',
     releases: '版本发布',
   },
@@ -250,6 +259,7 @@ const en = {
     demo: 'Demo',
     architecture: 'Architecture',
     faq: 'FAQ',
+    download: 'Download',
     github: 'GitHub',
     switch: '简体中文',
   },
@@ -276,6 +286,7 @@ const en = {
       'A real session: the agent develops and checks a backend while using the browser in the same workspace (3:31, 4× speed).',
   },
   highlights: {
+    kicker: 'WHY GOLDER',
     title: 'What sets golder apart',
     sub: 'Native surfaces, one-panel workspace, Manager mode and an app ecosystem.',
     items: [
@@ -288,6 +299,7 @@ const en = {
     ] as Feature[],
   },
   features: {
+    kicker: 'DETAILS',
     title: 'More features',
     sub: 'The details that make everyday use smoother.',
     items: [
@@ -298,6 +310,7 @@ const en = {
     ] as Feature[],
   },
   ecosystem: {
+    kicker: 'ECOSYSTEM',
     title: 'Extensions and app ecosystem',
     sub: 'First-party helpers and golder-extras apps register as ordinary MCP/CLI sources; sources are explicitly trusted and calls pass the same approval gate.',
     helpersTitle: 'First-party helpers',
@@ -322,6 +335,7 @@ const en = {
     managerHref: `${SITE.repo}/blob/master/docs/golder-manager.md`,
   },
   architecture: {
+    kicker: 'UNDER THE HOOD',
     title: 'Architecture and demo',
     sub: 'How the desktop, Android, terminal, models, tools and permission boundaries fit together.',
     alt: 'Golder architecture diagram: GUI, Android, terminal and CLI connect to the Agent runtime, models, tools, Android CI, Android app control and security boundaries',
@@ -344,6 +358,7 @@ const en = {
     link: 'Read the project documentation',
   },
   quickstart: {
+    kicker: 'QUICKSTART',
     title: 'Get started in three steps',
     sub: 'The desktop app and CLI are installed separately. Choose the entry point that fits your work.',
     desktopTitle: 'Try Golder GUI',
@@ -376,6 +391,7 @@ const en = {
     ] as Step[],
   },
   faq: {
+    kicker: 'FAQ',
     title: 'FAQ',
     sub: 'Something else on your mind? Open an issue on GitHub.',
     items: [
@@ -415,8 +431,10 @@ const en = {
   },
   footer: {
     license: 'MIT License',
+    tagline: 'An open-source AI coding agent in Go.',
     siteSource: 'Site source',
     mainRepo: 'Main repo',
+    extras: 'Ecosystem',
     issues: 'Issues',
     releases: 'Releases',
   },

@@ -9,8 +9,11 @@ const c = content[lang].ecosystem;
 ---
 <section id="ecosystem">
   <div class="wrap">
-    <h2>{c.title}</h2>
-    <p class="section-sub">{c.sub}</p>
+    <div class="section-head">
+      <p class="kicker">{c.kicker}</p>
+      <h2>{c.title}</h2>
+      <p class="section-sub">{c.sub}</p>
+    </div>
 
     <h3 class="eco-heading">{c.helpersTitle}</h3>
     <div class="grid">
@@ -45,13 +48,15 @@ const c = content[lang].ecosystem;
 </section>
 
 <style>
-  .eco-heading { margin: 28px 0 12px; font-size: 17px; }
-  .eco-note { color: var(--muted); margin: -4px 0 16px; max-width: 760px; font-size: 14px; }
-  .eco-cmd { margin: 12px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; }
-  .eco-cmd .p { color: var(--green); }
-  .eco-link { margin: 14px 0 0; font-size: 14px; }
-  .manager-card { margin-top: 32px; padding: 22px; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--panel); }
-  .manager-card h3 { margin: 0 0 8px; font-size: 18px; }
-  .manager-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .manager-card .codeblock { margin: 14px 0 0; }
+  .eco-heading { margin: 34px 0 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .section-head + .eco-heading { margin-top: 0; }
+  .eco-note { color: var(--muted); margin: -4px 0 18px; max-width: 760px; font-size: 14px; line-height: 1.7; }
+  .eco-cmd { margin: 14px 0 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-soft); background: rgba(7, 10, 15, 0.65); font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; overflow-x: auto; }
+  .eco-cmd .p { color: var(--green-bright); }
+  .eco-link { margin: 18px 0 0; font-size: 14px; }
+  .card h3 a { font-family: var(--mono); font-size: 15px; letter-spacing: -0.01em; }
+  .manager-card { margin-top: 38px; padding: 28px; border-radius: 18px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(63, 185, 80, 0.1), rgba(88, 166, 255, 0.06) 55%, rgba(13, 18, 26, 0.9)); box-shadow: var(--shadow-card); }
+  .manager-card h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.02em; }
+  .manager-card p { margin: 0; color: #c4d0dd; font-size: 14.5px; line-height: 1.75; }
+  .manager-card .codeblock { margin: 16px 0 0; max-width: 460px; }
 </style>

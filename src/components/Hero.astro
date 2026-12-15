@@ -17,7 +17,7 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 </aside>
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">{c.eyebrow}</div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span>{c.eyebrow}</div>
     <h1>{c.title}</h1>
     <p class="lead">{c.lead}</p>
 
@@ -40,6 +40,17 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
           aria-label={copyLabel}>{copyLabel}</button>
       </div>
       <div class="hint">{c.installHint}</div>
+    </div>
+
+    <div class="hero-preview">
+      <div class="preview-window">
+        <div class="preview-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="preview-title">Golder GUI · desktop</span>
+        </div>
+        <img src="/demo/golder-gui.png" width="2364" height="1558" alt={c.guiAlt} />
+      </div>
+      <p class="hero-preview-caption">{c.guiCaption}</p>
     </div>
 
   </div>
@@ -67,20 +78,25 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 
 <style>
   .star-offer {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    background: var(--panel);
-    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    background: linear-gradient(90deg, rgba(63, 185, 80, 0.08), rgba(88, 166, 255, 0.06));
+    font-size: 13.5px;
     text-align: center;
+    color: var(--muted);
   }
   .star-offer p {
     margin: 0;
   }
   .star-offer .quota-note {
-    margin-top: 4px;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--dim);
   }
   .star-offer a {
+    color: var(--text);
     text-decoration: underline;
+    text-underline-offset: 2px;
     overflow-wrap: anywhere;
   }
 </style>

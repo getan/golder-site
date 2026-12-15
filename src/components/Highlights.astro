@@ -11,12 +11,15 @@ const c = content[lang].highlights;
 ---
 <section id="highlights">
   <div class="wrap">
-    <h2>{c.title}</h2>
-    <p class="section-sub">{c.sub}</p>
+    <div class="section-head">
+      <p class="kicker">{c.kicker}</p>
+      <h2>{c.title}</h2>
+      <p class="section-sub">{c.sub}</p>
+    </div>
     <div class="grid">
       {c.items.map((f) => (
         <article class="card">
-          <h3><span class="icon"><Icon name={f.icon} /></span>{f.title}</h3>
+          <h3><span class="icon"><Icon name={f.icon} /></span><span>{f.title}</span></h3>
           <p>{f.body}</p>
         </article>
       ))}
