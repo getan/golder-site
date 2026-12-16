@@ -96,13 +96,21 @@ const zh = {
       },
       {
         title: '配置模型 Key',
-        body: 'OpenCode 默认网关写 OPENCODE_API_KEY；macOS 用 ~/.zshrc，Linux 用 ~/.bashrc。DashScope 用 DASHSCOPE_API_KEY，并设 provider=dashscope、model=qwen3.7-plus。',
-        code: 'export OPENCODE_API_KEY="<your-key>"',
+        body: 'OpenCode Go 是默认网关；macOS 用 ~/.zshrc，Linux 用 ~/.bashrc。DashScope 用 DASHSCOPE_API_KEY，并在 ~/.golder/config.toml 设 provider=dashscope、model=qwen3.7-plus。',
+        code: [
+          '# macOS (zsh)',
+          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.zshrc',
+          'source ~/.zshrc',
+          '# Linux (bash)',
+          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.bashrc',
+          'source ~/.bashrc',
+        ].join('\n'),
       },
       {
         title: '进入项目并打开 workspace',
         body: '先进入项目目录；Ctrl+b d 脱离，再次运行接回。',
         code: 'cd ~/src/my-project && golder workspace',
+        copy: true,
       },
     ] as HeroStep[],
     starOffer: {
@@ -317,13 +325,21 @@ const en = {
       },
       {
         title: 'Configure a model key',
-        body: 'OpenCode’s default gateway needs OPENCODE_API_KEY; use ~/.zshrc on macOS or ~/.bashrc on Linux. For DashScope, set DASHSCOPE_API_KEY, provider=dashscope and model=qwen3.7-plus.',
-        code: 'export OPENCODE_API_KEY="<your-key>"',
+        body: 'OpenCode Go is the default gateway; use ~/.zshrc on macOS or ~/.bashrc on Linux. For DashScope, set DASHSCOPE_API_KEY and add provider=dashscope, model=qwen3.7-plus to ~/.golder/config.toml.',
+        code: [
+          '# macOS (zsh)',
+          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.zshrc',
+          'source ~/.zshrc',
+          '# Linux (bash)',
+          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.bashrc',
+          'source ~/.bashrc',
+        ].join('\n'),
       },
       {
         title: 'Open your project in the workspace',
         body: 'Change into the project first; Ctrl+b d detaches, run it again to reattach.',
         code: 'cd ~/src/my-project && golder workspace',
+        copy: true,
       },
     ] as HeroStep[],
     starOffer: {

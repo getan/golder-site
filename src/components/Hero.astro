@@ -34,8 +34,8 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
                 <a class="hero-step-link" href={step.href} target="_blank" rel="noopener">{step.linkLabel} ↗</a>
               )}
               {step.code && (
-                <div class="hero-code">
-                  <span class="p" aria-hidden="true">$</span>
+                <div class={step.code.includes('\n') ? 'hero-code hero-code-multiline' : 'hero-code'}>
+                  {!step.code.includes('\n') && <span class="p" aria-hidden="true">$</span>}
                   <code>{step.code}</code>
                   {step.copy && (
                     <button
