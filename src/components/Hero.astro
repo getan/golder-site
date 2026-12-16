@@ -59,28 +59,52 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
       </div>
     </div>
 
-    <figure class="hero-visual">
-      <a class="hero-shot" href="#demo">
-        <div class="preview-window">
-          <div class="preview-bar">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="preview-title">golder workspace · TUI</span>
+    <div class="hero-visual">
+      <figure class="hero-shot">
+        <a class="hero-link" href="#demo">
+          <div class="preview-window">
+            <div class="preview-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="preview-title">golder workspace · TUI</span>
+            </div>
+            <img
+              src="/demo/browser-backend-poster.jpg"
+              width="1280"
+              height="784"
+              alt={arch.tuiAlt}
+              loading="eager"
+              fetchpriority="high"
+            />
           </div>
-          <img
-            src="/demo/browser-backend-poster.jpg"
-            width="1280"
-            height="784"
-            alt={arch.tuiAlt}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-      </a>
-      <figcaption>
-        <span>{arch.tuiCaption}</span>
-        <a href="#demo">{lang === 'zh' ? '观看完整录屏' : 'Watch the full recording'} →</a>
-      </figcaption>
-    </figure>
+        </a>
+        <figcaption>
+          <span>{arch.tuiCaption}</span>
+          <a href="#demo">{lang === 'zh' ? '观看完整录屏' : 'Watch the full recording'} →</a>
+        </figcaption>
+      </figure>
+
+      <figure class="hero-shot">
+        <a class="hero-link" href="#desktop-download">
+          <div class="preview-window">
+            <div class="preview-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="preview-title">Golder GUI · desktop</span>
+            </div>
+            <img
+              src="/demo/golder-gui.png"
+              width="2364"
+              height="1558"
+              alt={arch.guiAlt}
+              loading="eager"
+            />
+          </div>
+        </a>
+        <figcaption>
+          <span>{arch.guiCaption}</span>
+          <a href="#desktop-download">{lang === 'zh' ? '下载桌面版' : 'Download desktop app'} ↓</a>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 

@@ -364,13 +364,24 @@ h1 .mono {
 }
 
 .hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
   min-width: 0;
   margin: 6px 0 0;
 }
 
 .hero-shot {
+  margin: 0;
+}
+
+.hero-link {
   display: block;
   text-decoration: none;
+}
+
+.hero-shot .preview-window {
+  box-shadow: 0 20px 48px rgba(31, 29, 24, 0.10);
 }
 
 .hero-visual figcaption {
@@ -414,6 +425,7 @@ h1 .mono {
   .hero-visual {
     order: 2;
     margin-top: 0;
+    gap: 20px;
   }
 }
 

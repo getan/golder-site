@@ -84,13 +84,13 @@ const zh = {
     quickSteps: [
       {
         title: '安装 Ghostty',
-        body: 'macOS / Linux 官方安装包；macOS 也支持 Homebrew。',
+        body: 'Ghostty 是终端；macOS / Linux 官方安装包，macOS 也支持 Homebrew。',
         href: 'https://ghostty.org/download/',
         linkLabel: 'ghostty.org/download',
       },
       {
         title: '安装 golder',
-        body: '一行脚本安装 CLI。',
+        body: '打开 Ghostty，在终端里运行下面的安装命令。',
         code: SITE.installCmd,
         copy: true,
       },
@@ -305,13 +305,13 @@ const en = {
     quickSteps: [
       {
         title: 'Install Ghostty',
-        body: 'Official builds for macOS and Linux; Homebrew works on macOS.',
+        body: 'Ghostty is a terminal; official builds for macOS and Linux, with Homebrew on macOS.',
         href: 'https://ghostty.org/download/',
         linkLabel: 'ghostty.org/download',
       },
       {
         title: 'Install golder',
-        body: 'Install the CLI with one command.',
+        body: 'Open Ghostty and run this install command in its terminal.',
         code: SITE.installCmd,
         copy: true,
       },
