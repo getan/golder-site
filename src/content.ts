@@ -32,6 +32,15 @@ export interface Step {
   codeJoin?: 'or';
 }
 
+export interface HeroStep {
+  title: string;
+  body: string;
+  code?: string;
+  copy?: boolean;
+  href?: string;
+  linkLabel?: string;
+}
+
 export interface FaqItem {
   q: string;
   a: string; // 允许内联 HTML（链接）
@@ -47,9 +56,9 @@ export interface EcoItem {
 
 const zh = {
   meta: {
-    title: 'golder — 原生桌面、Android 与终端的 AI 编码助手',
+    title: 'golder — 终端优先的开源 AI 编码助手',
     description:
-      'golder 是 Go 编写的开源 AI 编码助手：原生桌面与 Android App、agent/shell/浏览器同屏的终端工作区、Manager 多 worker 模式，以及 golder-extras 插件应用生态。',
+      'golder 是 Go 编写的开源 AI 编码助手：先把 agent/shell/浏览器同屏的终端工作区跑起来，再按需使用原生桌面版；还有 Manager 多 worker 模式与 golder-extras 插件生态。',
   },
   nav: {
     quickstart: '上手',
@@ -65,22 +74,43 @@ const zh = {
   },
   hero: {
     eyebrow: 'golder-cli.pages.dev · Go · MIT',
-    title: '原生桌面、Android 与终端的 AI 编码助手',
+    title: '四步开始用 golder',
     lead:
-      'Golder 是用 Go 编写的开源 AI 编码助手。它把其他 agent 通常没有的东西放在一起：原生桌面 GUI、原生 Android App、agent / shell / 浏览器同屏的终端工作区、Manager 多 worker 模式，以及可直接接入的插件应用生态。',
-    ctaPrimary: '三步上手',
+      '用 Go 编写的开源 AI 编码助手。先跑起 agent / shell / 浏览器同屏的 TUI 工作区，再按需使用桌面版。',
+    ctaPrimary: '完整安装说明',
     ctaSecondary: '在 GitHub 上看源码',
     ctaDesktop: '下载桌面版',
     ctaAndroid: '下载 Android APK',
+    quickSteps: [
+      {
+        title: '安装 Ghostty',
+        body: 'macOS / Linux 官方安装包；macOS 也支持 Homebrew。',
+        href: 'https://ghostty.org/download/',
+        linkLabel: 'ghostty.org/download',
+      },
+      {
+        title: '安装 golder',
+        body: '一行脚本安装 CLI。',
+        code: SITE.installCmd,
+        copy: true,
+      },
+      {
+        title: '配置模型 Key',
+        body: 'OpenCode 默认网关写 OPENCODE_API_KEY；macOS 用 ~/.zshrc，Linux 用 ~/.bashrc。DashScope 用 DASHSCOPE_API_KEY，并设 provider=dashscope、model=qwen3.7-plus。',
+        code: 'export OPENCODE_API_KEY="<your-key>"',
+      },
+      {
+        title: '进入项目并打开 workspace',
+        body: '先进入项目目录；Ctrl+b d 脱离，再次运行接回。',
+        code: 'cd ~/src/my-project && golder workspace',
+      },
+    ] as HeroStep[],
     starOffer: {
       repoLink: '给 Golder 点个 GitHub Star',
       emailPrompt: '，把截图发到',
       reply: '。收到后，我会通过邮件免费赠送你一个可使用一个月的 OpenCode Go Key。',
       quotaNote: '赠送的 Key 使用共享额度，主要供支持者体验 OpenCode Go。个人开发不易，无法保证重度使用的体验，感谢理解。',
     },
-    installHint: '这是 CLI 安装命令；桌面版请点击上方按钮选择。浏览器功能可使用本机安装的 Chrome 或 Chromium。',
-    guiAlt: 'Golder GUI 实际界面：项目与会话导航、Agent 对话和应用内架构图预览',
-    guiCaption: '桌面版实际界面：项目、会话、Agent 对话与 SVG 预览。',
     videoTitle: '终端工作区 — 浏览器与后端协作',
     videoCaption:
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
@@ -90,8 +120,8 @@ const zh = {
     title: '与其他 agent 不同的地方',
     sub: '原生多端、同屏工作区、Manager 模式与插件应用生态。',
     items: [
-      { icon: 'box', title: '原生桌面 + Android，不是终端套壳', body: '同一个 Go Agent 核心驱动原生桌面 GUI、Android App 与终端；Android 通过 JNI 在手机上运行，并可构建、下载、安装 APK。' },
-      { icon: 'box', title: 'agent、shell、浏览器同屏', body: 'golder workspace 一个面板里改代码、跑测试、操作浏览器；预设与 snapshot 把多 pane 上下文一次交给模型，命名会话各有独立 daemon。' },
+      { icon: 'box', title: 'TUI 工作区：agent、shell、浏览器同屏', body: 'golder workspace 一个面板里改代码、跑测试、操作浏览器；预设与 snapshot 把多 pane 上下文一次交给模型，命名会话各有独立 daemon。' },
+      { icon: 'box', title: '桌面版和 Android App 按需使用', body: '同一个 Go Agent 核心驱动原生桌面 GUI、Android App 与终端；Android 通过 JNI 在手机上运行，并可构建、下载、安装 APK。' },
       { icon: 'box', title: 'Manager 模式', body: 'golder manager 让 Manager 会话评审 worker 证据、给建议、派发任务并跟踪进度；同一仓库单写租约，桌面 GUI 提供只读 Mgr 总览。' },
       { icon: 'globe', title: '应用插件生态', body: '第一方 golder-lark（飞书/Lark + Meegle）与 golder-docx；golder-extras 提供 Telegram、网易云音乐、哔哩哔哩、微博、雪球客户端，作为普通 MCP 接入。' },
       { icon: 'terminal', title: '桌面 Computer Use', body: 'GUI 直接观察并操作你选定的桌面窗口与浏览器，点击、输入前先获得授权。' },
@@ -159,9 +189,9 @@ const zh = {
   },
   quickstart: {
     kicker: 'QUICKSTART',
-    title: '三步上手',
-    sub: '桌面版和 CLI 分开安装；下面是两种入口。',
-    desktopTitle: '先试试 Golder GUI',
+    title: 'TUI 三步上手',
+    sub: '终端优先；桌面版按需安装。',
+    desktopTitle: '需要桌面版？',
     desktopBody: '选择你的电脑版本下载安装。打开项目，在设置中配置模型与凭证即可开始。',
     desktopAction: '下载桌面版',
     macNoticeTitle: 'macOS 首次打开提示',
@@ -247,9 +277,9 @@ const zh = {
 
 const en = {
   meta: {
-    title: 'golder — an AI coding agent for desktop, Android and terminal',
+    title: 'golder — a terminal-first open-source AI coding agent',
     description:
-      'An open-source AI coding agent in Go: native desktop and Android apps, an agent/shell/browser terminal workspace, Manager mode for multiple workers, and the golder-extras app ecosystem.',
+      'An open-source AI coding agent in Go. Start with the agent/shell/browser terminal workspace, then use the desktop app when you need it; Manager mode and the golder-extras ecosystem are also built in.',
   },
   nav: {
     quickstart: 'Quickstart',
@@ -265,22 +295,43 @@ const en = {
   },
   hero: {
     eyebrow: 'golder-cli.pages.dev · Go · MIT',
-    title: 'An AI coding agent for desktop, Android and terminal',
+    title: 'Start with golder in four steps',
     lead:
-      'Golder is an open-source AI coding agent written in Go. It brings together what other coding agents usually do not: a native desktop GUI, a native Android app, a terminal workspace with agent, shell and browser side by side, Manager mode for multiple workers, and a plug-in app ecosystem.',
-    ctaPrimary: 'Get started',
+      'An open-source AI coding agent in Go. Start with the agent / shell / browser TUI workspace, then use the desktop app when you need it.',
+    ctaPrimary: 'Full install guide',
     ctaSecondary: 'Source on GitHub',
     ctaDesktop: 'Download desktop app',
     ctaAndroid: 'Download Android APK',
+    quickSteps: [
+      {
+        title: 'Install Ghostty',
+        body: 'Official builds for macOS and Linux; Homebrew works on macOS.',
+        href: 'https://ghostty.org/download/',
+        linkLabel: 'ghostty.org/download',
+      },
+      {
+        title: 'Install golder',
+        body: 'Install the CLI with one command.',
+        code: SITE.installCmd,
+        copy: true,
+      },
+      {
+        title: 'Configure a model key',
+        body: 'OpenCode’s default gateway needs OPENCODE_API_KEY; use ~/.zshrc on macOS or ~/.bashrc on Linux. For DashScope, set DASHSCOPE_API_KEY, provider=dashscope and model=qwen3.7-plus.',
+        code: 'export OPENCODE_API_KEY="<your-key>"',
+      },
+      {
+        title: 'Open your project in the workspace',
+        body: 'Change into the project first; Ctrl+b d detaches, run it again to reattach.',
+        code: 'cd ~/src/my-project && golder workspace',
+      },
+    ] as HeroStep[],
     starOffer: {
       repoLink: 'Star Golder on GitHub',
       emailPrompt: ' and email a screenshot showing your star to ',
       reply: '. I’ll reply with a free OpenCode Go key you can use for one month.',
       quotaNote: 'The keys draw from a shared quota and are mainly for supporters to try OpenCode Go. As a solo developer, I can’t guarantee a smooth experience for heavy users. Thanks for understanding.',
     },
-    installHint: 'This command installs the CLI; use the button above to choose the desktop app. Browser features can use an installed Chrome or Chromium.',
-    guiAlt: 'Golder GUI showing project and chat navigation, an Agent conversation and an architecture diagram preview',
-    guiCaption: 'Golder GUI: projects, sessions, an Agent conversation and an in-app SVG preview.',
     videoTitle: 'Terminal workspace — browser and backend together',
     videoCaption:
       'A real session: the agent develops and checks a backend while using the browser in the same workspace (3:31, 4× speed).',
@@ -290,8 +341,8 @@ const en = {
     title: 'What sets golder apart',
     sub: 'Native surfaces, one-panel workspace, Manager mode and an app ecosystem.',
     items: [
-      { icon: 'box', title: 'Native desktop + Android, not a TUI wrapper', body: 'One Go Agent core drives the native desktop GUI, Android app and terminal; Android runs the shared Agent over JNI and can build, download and install APKs.' },
-      { icon: 'box', title: 'Agent, shell and browser in one panel', body: 'golder workspace patches code, runs tests and drives the browser together; presets and snapshot hand the model every pane’s context at once, and named sessions get their own daemon.' },
+      { icon: 'box', title: 'TUI workspace: agent, shell and browser in one panel', body: 'golder workspace patches code, runs tests and drives the browser together; presets and snapshot hand the model every pane’s context at once, and named sessions get their own daemon.' },
+      { icon: 'box', title: 'Desktop and Android when you want them', body: 'One Go Agent core drives the native desktop GUI, Android app and terminal; Android runs the shared Agent over JNI and can build, download and install APKs.' },
       { icon: 'box', title: 'Manager mode', body: 'golder manager reviews worker evidence, advises, assigns tasks and tracks progress; one write lease per repository, with a read-only Mgr overview in the desktop GUI.' },
       { icon: 'globe', title: 'App and plug-in ecosystem', body: 'First-party golder-lark (Feishu/Lark + Meegle) and golder-docx; golder-extras adds Telegram, NetEase Cloud Music, Bilibili, Weibo and Xueqiu clients as ordinary MCP sources.' },
       { icon: 'terminal', title: 'Desktop Computer Use', body: 'The GUI observes and operates a user-selected desktop window and the browser, asking before clicks and typing.' },
@@ -359,9 +410,9 @@ const en = {
   },
   quickstart: {
     kicker: 'QUICKSTART',
-    title: 'Get started in three steps',
-    sub: 'The desktop app and CLI are installed separately. Choose the entry point that fits your work.',
-    desktopTitle: 'Try Golder GUI',
+    title: 'Start in the TUI',
+    sub: 'Terminal first; add the desktop app when you want it.',
+    desktopTitle: 'Need the desktop app?',
     desktopBody: 'Choose the download for your computer. Open a project and configure a model and credential in Settings to start.',
     desktopAction: 'Download desktop app',
     macNoticeTitle: 'Opening the app on macOS',

@@ -16,11 +16,6 @@ const c = content[lang].quickstart;
       <h2>{c.title}</h2>
       <p class="section-sub">{c.sub}</p>
     </div>
-    <div class="desktop-start">
-      <h3>{c.desktopTitle}</h3>
-      <p>{c.desktopBody}</p>
-      <DownloadGuide lang={lang} />
-    </div>
     <div class="steps">
       {c.steps.map((s, i) => (
         <div class="step">
@@ -39,6 +34,11 @@ const c = content[lang].quickstart;
           </div>
         </div>
       ))}
+    </div>
+    <div class="desktop-start">
+      <h3>{c.desktopTitle}</h3>
+      <p>{c.desktopBody}</p>
+      <DownloadGuide lang={lang} />
     </div>
   </div>
 </section>

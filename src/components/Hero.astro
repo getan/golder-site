@@ -6,6 +6,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = content[lang].hero;
+const arch = content[lang].architecture;
 const copyLabel = lang === 'zh' ? '复制' : 'Copy';
 const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 ---
@@ -16,43 +17,70 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
   </div>
 </aside>
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><span class="eyebrow-dot"></span>{c.eyebrow}</div>
-    <h1>{c.title}</h1>
-    <p class="lead">{c.lead}</p>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>{c.eyebrow}</div>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
 
-    <div class="cta-row">
-      <a class="btn primary" href="#desktop-download">{c.ctaDesktop} ↓</a>
-      <a class="btn" href={SITE.androidApk}>{c.ctaAndroid} ↓</a>
-      <a class="btn" href="#quickstart">{c.ctaPrimary}</a>
-      <a class="btn" href={SITE.repo} rel="noopener">{c.ctaSecondary} ↗</a>
-    </div>
+      <ol class="hero-steps">
+        {c.quickSteps.map((step, i) => (
+          <li class="hero-step">
+            <span class="hero-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="hero-step-body">
+              <h2>{step.title}</h2>
+              <p>{step.body}</p>
+              {step.href && step.linkLabel && (
+                <a class="hero-step-link" href={step.href} target="_blank" rel="noopener">{step.linkLabel} ↗</a>
+              )}
+              {step.code && (
+                <div class="hero-code">
+                  <span class="p" aria-hidden="true">$</span>
+                  <code>{step.code}</code>
+                  {step.copy && (
+                    <button
+                      class="copy-btn"
+                      type="button"
+                      data-copy={step.code}
+                      data-copied-label={copiedLabel}
+                      aria-label={copyLabel}>{copyLabel}</button>
+                  )}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
 
-    <div class="install">
-      <div class="row">
-        <span class="p">$</span>
-        <code>{SITE.installCmd}</code>
-        <button
-          class="copy-btn"
-          type="button"
-          data-copy={SITE.installCmd}
-          data-copied-label={copiedLabel}
-          aria-label={copyLabel}>{copyLabel}</button>
+      <div class="cta-row">
+        <a class="btn primary" href="#quickstart">{c.ctaPrimary}</a>
+        <a class="btn" href="#desktop-download">{c.ctaDesktop} ↓</a>
+        <a class="btn" href={SITE.repo} rel="noopener">{c.ctaSecondary} ↗</a>
       </div>
-      <div class="hint">{c.installHint}</div>
     </div>
 
-    <div class="hero-preview">
-      <div class="preview-window">
-        <div class="preview-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="preview-title">Golder GUI · desktop</span>
+    <figure class="hero-visual">
+      <a class="hero-shot" href="#demo">
+        <div class="preview-window">
+          <div class="preview-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="preview-title">golder workspace · TUI</span>
+          </div>
+          <img
+            src="/demo/browser-backend-poster.jpg"
+            width="1280"
+            height="784"
+            alt={arch.tuiAlt}
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
-        <img src="/demo/golder-gui.png" width="2364" height="1558" alt={c.guiAlt} />
-      </div>
-      <p class="hero-preview-caption">{c.guiCaption}</p>
-    </div>
-
+      </a>
+      <figcaption>
+        <span>{arch.tuiCaption}</span>
+        <a href="#demo">{lang === 'zh' ? '观看完整录屏' : 'Watch the full recording'} →</a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
