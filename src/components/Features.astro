@@ -1,7 +1,6 @@
 ---
 import type { Lang } from '../content';
 import { content } from '../content';
-import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -16,10 +15,10 @@ const c = content[lang].features;
       <h2>{c.title}</h2>
       <p class="section-sub">{c.sub}</p>
     </div>
-    <div class="grid">
+    <div class="grid grid-2">
       {c.items.map((f) => (
         <article class="card">
-          <h3><span class="icon"><Icon name={f.icon} /></span><span>{f.title}</span></h3>
+          <h3>{f.title}</h3>
           <p>{f.body}</p>
         </article>
       ))}

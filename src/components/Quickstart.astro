@@ -24,7 +24,7 @@ const c = content[lang].quickstart;
     <div class="steps">
       {c.steps.map((s, i) => (
         <div class="step">
-          <div class="num">{i + 1}</div>
+          <div class="num">{String(i + 1).padStart(2, '0')}</div>
           <div>
             <h3>{s.title}</h3>
             <p>{s.body}</p>

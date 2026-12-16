@@ -142,20 +142,20 @@ const text = zh ? {
 
 <style>
   .download-guide { scroll-margin-top: 88px; }
-  h4 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.02em; }
-  .intro, .status, .detected, .security { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+  h4 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.02em; font-weight: 600; }
+  .intro, .status, .detected, .security { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
   .detected { color: var(--text); font-weight: 600; }
-  .systems { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
-  .system { padding: 16px 18px; background: rgba(240, 246, 252, 0.025); border: 1px solid var(--border-soft); border-radius: 12px; }
-  .system[data-recommended='true'] { order: -1; border-color: rgba(63, 185, 80, 0.5); box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.12); }
+  .systems { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
+  .system { padding: 15px 17px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 5px; }
+  .system[data-recommended='true'] { order: -1; border-color: var(--green); }
   summary { cursor: pointer; font-size: 15px; font-weight: 600; }
   .system[open] summary { margin-bottom: 8px; }
-  .recommended { display: none; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(63, 185, 80, 0.14); color: var(--green-bright); font-size: 11px; font-weight: 600; }
+  .recommended { display: none; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--border-soft); border-radius: 999px; color: var(--green-bright); font-size: 10.5px; font-weight: 500; }
   [data-recommended='true'] .recommended { display: inline; }
-  .system p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+  .system p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
   .system .help { margin: 12px 0 0; }
   .download-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-  .download-buttons .btn { min-height: 38px; padding: 0 14px; font-size: 13.5px; }
-  .unavailable { border-style: dashed; color: var(--muted); }
-  .all-releases { display: inline-block; margin-top: 4px; font-size: 14px; }
+  .download-buttons .btn { min-height: 36px; padding: 0 13px; font-size: 13px; }
+  .unavailable { border-style: dashed; color: var(--dim); }
+  .all-releases { display: inline-block; margin-top: 4px; font-size: 13.5px; }
 </style>
