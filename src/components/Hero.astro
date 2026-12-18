@@ -10,12 +10,6 @@ const arch = content[lang].architecture;
 const copyLabel = lang === 'zh' ? '复制' : 'Copy';
 const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
 ---
-<aside class="star-offer">
-  <div class="wrap">
-    <p><a href={SITE.repo}>{c.starOffer.repoLink}</a>{c.starOffer.emailPrompt}<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>{c.starOffer.reply}</p>
-    <p class="quota-note">{c.starOffer.quotaNote}</p>
-  </div>
-</aside>
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -127,28 +121,3 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
     });
   });
 </script>
-
-<style>
-  .star-offer {
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border-soft);
-    background: var(--panel-2);
-    font-size: 12.5px;
-    text-align: center;
-    color: var(--dim);
-  }
-  .star-offer p {
-    margin: 0;
-  }
-  .star-offer .quota-note {
-    margin-top: 2px;
-    font-size: 11.5px;
-    color: var(--dim);
-  }
-  .star-offer a {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    overflow-wrap: anywhere;
-  }
-</style>
