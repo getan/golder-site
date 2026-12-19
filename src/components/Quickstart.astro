@@ -10,12 +10,13 @@ const { lang } = Astro.props;
 const c = content[lang].quickstart;
 ---
 <section id="quickstart">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">{c.kicker}</p>
-      <h2>{c.title}</h2>
-      <p class="section-sub">{c.sub}</p>
-    </div>
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.title}</h2>
+        <p class="section-sub">{c.sub}</p>
+      </div>
     <div class="steps">
       {c.steps.map((s, i) => (
         <div class="step">
@@ -39,6 +40,7 @@ const c = content[lang].quickstart;
       <h3>{c.desktopTitle}</h3>
       <p>{c.desktopBody}</p>
       <DownloadGuide lang={lang} />
+    </div>
     </div>
   </div>
 </section>

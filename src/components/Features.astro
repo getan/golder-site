@@ -8,13 +8,14 @@ interface Props {
 const { lang } = Astro.props;
 const c = content[lang].features;
 ---
-<section id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">{c.kicker}</p>
-      <h2>{c.title}</h2>
-      <p class="section-sub">{c.sub}</p>
-    </div>
+<section id="features" class="section-alt">
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.title}</h2>
+        <p class="section-sub">{c.sub}</p>
+      </div>
     <div class="grid grid-2">
       {c.items.map((f) => (
         <article class="card">
@@ -22,6 +23,7 @@ const c = content[lang].features;
           <p>{f.body}</p>
         </article>
       ))}
+    </div>
     </div>
   </div>
 </section>

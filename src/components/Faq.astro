@@ -9,20 +9,22 @@ const { lang } = Astro.props;
 const c = content[lang].faq;
 const issueWord = lang === 'zh' ? '提 issue' : 'open an issue';
 ---
-<section id="faq">
-  <div class="wrap faq">
-    <div class="section-head">
-      <p class="kicker">{c.kicker}</p>
-      <h2>{c.title}</h2>
-      <p class="section-sub">
-        {c.sub} <a href={SITE.issues} rel="noopener">{issueWord} ↗</a>
-      </p>
-    </div>
+<section id="faq" class="section-alt">
+  <div class="wrap faq section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.title}</h2>
+        <p class="section-sub">
+          {c.sub} <a href={SITE.issues} rel="noopener">{issueWord} ↗</a>
+        </p>
+      </div>
     {c.items.map((item) => (
       <details>
         <summary>{item.q}</summary>
         <p set:html={item.a} />
       </details>
     ))}
+    </div>
   </div>
 </section>

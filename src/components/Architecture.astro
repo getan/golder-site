@@ -10,12 +10,13 @@ const c = content[lang].architecture;
 const hero = content[lang].hero;
 ---
 <section id="architecture">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">{c.kicker}</p>
-      <h2>{c.title}</h2>
-      <p class="section-sub">{c.sub}</p>
-    </div>
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.title}</h2>
+        <p class="section-sub">{c.sub}</p>
+      </div>
     <div class="showcase-grid">
       <figure class="showcase-card">
         <a class="shot" href="/demo/browser-backend-poster.jpg" target="_blank" rel="noopener">
@@ -54,6 +55,7 @@ const hero = content[lang].hero;
       <figcaption>{c.caption}</figcaption>
     </figure>
     <p class="architecture-link"><a href={`${SITE.repo}/blob/master/gui/README.md`} rel="noopener">{c.link} ↗</a></p>
+    </div>
   </div>
 </section>
 

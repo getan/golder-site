@@ -12,6 +12,7 @@ export const SITE = {
   issues: 'https://github.com/getan/golder/issues',
   changelog: 'https://github.com/getan/golder/blob/master/CHANGELOG.md',
   siteRepo: 'https://github.com/getan/golder-site',
+  contactEmail: 'getanhkhappy@163.com',
   // install.sh 由 CI 从主仓库镜像到本站（同一份源码，脚本自带 sha256 校验）；
   // 站点域名对大陆网络更友好，raw.githubusercontent.com 时常不可达。
   installCmd: 'curl -fsSL https://golder-cli.pages.dev/install.sh | sh',
@@ -112,6 +113,12 @@ const zh = {
         copy: true,
       },
     ] as HeroStep[],
+    starOffer: {
+      repoLink: '给 Golder 点个 GitHub Star',
+      emailPrompt: '，把截图发到',
+      reply: '。收到后，我会通过邮件免费赠送你一个可使用一个月的 OpenCode Go Key。',
+      quotaNote: '赠送的 Key 使用共享额度，主要供支持者体验 OpenCode Go。个人开发不易，无法保证重度使用的体验，感谢理解。',
+    },
     videoTitle: '终端工作区 — 浏览器与后端协作',
     videoCaption:
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
@@ -337,6 +344,12 @@ const en = {
         copy: true,
       },
     ] as HeroStep[],
+    starOffer: {
+      repoLink: 'Star Golder on GitHub',
+      emailPrompt: ' and email a screenshot showing your star to ',
+      reply: '. I’ll reply with a free OpenCode Go key you can use for one month.',
+      quotaNote: 'The keys draw from a shared quota and are mainly for supporters to try OpenCode Go. As a solo developer, I can’t guarantee a smooth experience for heavy users. Thanks for understanding.',
+    },
     videoTitle: 'Terminal workspace — browser and backend together',
     videoCaption:
       'A real session: the agent develops and checks a backend while using the browser in the same workspace (3:31, 4× speed).',

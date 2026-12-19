@@ -590,54 +590,77 @@ h1 .mono {
 /* ---------- 通用区块 ---------- */
 
 section {
-  padding: 96px 0;
+  padding: clamp(76px, 7vw, 104px) 0;
   position: relative;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 88px;
 }
 
 section + section {
   border-top: 1px solid var(--border-soft);
 }
 
+.section-alt {
+  background: var(--panel-2);
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.section-content {
+  min-width: 0;
+}
+
+.section-aside {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 3px;
+}
+
+.section-aside::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  margin-top: 10px;
+  background: var(--green);
+}
+
 .section-head {
-  max-width: 720px;
-  margin-bottom: 44px;
+  max-width: 760px;
+  margin-bottom: 34px;
 }
 
 .kicker {
-  margin: 0 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dim);
-}
-
-.kicker::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
+  color: var(--green);
 }
 
 h2 {
-  font-size: clamp(1.65rem, 3vw, 2.25rem);
-  line-height: 1.2;
-  margin: 0 0 12px;
-  letter-spacing: -0.035em;
-  font-weight: 580;
+  font-size: clamp(1.95rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 
 .section-sub {
   color: var(--muted);
   margin: 0;
-  max-width: 680px;
-  font-size: 15px;
-  line-height: 1.75;
+  max-width: 720px;
+  font-size: 15.5px;
+  line-height: 1.8;
 }
 
 /* ---------- 特性卡片 ---------- */
@@ -654,6 +677,16 @@ h2 {
 }
 
 @media (max-width: 860px) {
+  .section-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .section-aside {
+    position: static;
+    top: auto;
+  }
+
   .grid,
   .grid.grid-2 {
     grid-template-columns: 1fr;
@@ -680,8 +713,8 @@ h2 {
   margin-bottom: 16px;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--dim);
+  letter-spacing: 0.12em;
+  color: var(--green);
 }
 
 .card h3 {
@@ -759,7 +792,7 @@ h2 {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--dim);
+  color: var(--green);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
@@ -806,8 +839,8 @@ h2 {
 
 /* ---------- FAQ ---------- */
 
-.faq {
-  max-width: 820px;
+.faq .section-content {
+  max-width: 760px;
 }
 
 .faq details {

@@ -8,12 +8,13 @@ const { lang } = Astro.props;
 const c = content[lang].ecosystem;
 ---
 <section id="ecosystem">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">{c.kicker}</p>
-      <h2>{c.title}</h2>
-      <p class="section-sub">{c.sub}</p>
-    </div>
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.title}</h2>
+        <p class="section-sub">{c.sub}</p>
+      </div>
 
     <figure class="eco-shot">
       <img
@@ -54,6 +55,7 @@ const c = content[lang].ecosystem;
       <p>{c.managerBody}</p>
       <pre class="codeblock"><span class="p">$</span> {c.managerCmd}</pre>
       <p class="eco-link"><a href={c.managerHref} rel="noopener">{c.managerLink} ↗</a></p>
+    </div>
     </div>
   </div>
 </section>
