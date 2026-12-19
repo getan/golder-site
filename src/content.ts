@@ -144,6 +144,8 @@ const zh = {
     kicker: 'ECOSYSTEM',
     title: '扩展与应用生态',
     sub: '第一方 helper 与 golder-extras 第三方应用都按普通 MCP/CLI 来源接入，来源显式信任，调用仍过同一审批门。',
+    shotAlt: '四个 golder-extras 应用并排运行在同一个 golder workspace：X 推荐流、网易云音乐、雪球和哔哩哔哩',
+    shotCaption: 'golder-extras 应用并排运行在同一个 golder workspace 里，作为普通 MCP 来源接入。',
     helpersTitle: '第一方 helper',
     helpers: [
       { name: 'golder-lark', desc: '飞书/Lark 文档、聊天、表格、Base 与 Meegle 项目需求/任务。', href: `${SITE.repo}/blob/master/extension/plugins/lark/README.md` },
@@ -367,6 +369,8 @@ const en = {
     kicker: 'ECOSYSTEM',
     title: 'Extensions and app ecosystem',
     sub: 'First-party helpers and golder-extras apps register as ordinary MCP/CLI sources; sources are explicitly trusted and calls pass the same approval gate.',
+    shotAlt: 'Four golder-extras apps side by side in one golder workspace: X feed, NetEase Cloud Music, Xueqiu and Bilibili',
+    shotCaption: 'golder-extras apps running side by side in one golder workspace as ordinary MCP sources.',
     helpersTitle: 'First-party helpers',
     helpers: [
       { name: 'golder-lark', desc: 'Feishu/Lark documents, chats, Sheets, Base and Meegle project requirements/tasks.', href: `${SITE.repo}/blob/master/extension/plugins/lark/README.md` },
