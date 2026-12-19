@@ -124,7 +124,7 @@ const zh = {
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
   },
   highlights: {
-    kicker: 'WHY GOLDER',
+    kicker: '核心亮点',
     title: '与其他 agent 不同的地方',
     sub: '原生多端、同屏工作区、Manager 模式与插件应用生态。',
     items: [
@@ -137,7 +137,7 @@ const zh = {
     ] as Feature[],
   },
   features: {
-    kicker: 'DETAILS',
+    kicker: '功能细节',
     title: '更多特色',
     sub: '这些细节让日常使用更顺手。',
     items: [
@@ -148,7 +148,7 @@ const zh = {
     ] as Feature[],
   },
   ecosystem: {
-    kicker: 'ECOSYSTEM',
+    kicker: '应用生态',
     title: '扩展与应用生态',
     sub: '第一方 helper 与 golder-extras 第三方应用都按普通 MCP/CLI 来源接入，来源显式信任，调用仍过同一审批门。',
     shotAlt: '四个 golder-extras 应用并排运行在同一个 golder workspace：X 推荐流、网易云音乐、雪球和哔哩哔哩',
@@ -175,7 +175,7 @@ const zh = {
     managerHref: `${SITE.repo}/blob/master/docs/golder-manager.md`,
   },
   architecture: {
-    kicker: 'UNDER THE HOOD',
+    kicker: '架构一览',
     title: '架构与演示',
     sub: '看清桌面、Android、终端、模型、工具和权限边界的关系。',
     alt: 'Golder 系统架构图：GUI、Android、终端与 CLI 连接 Agent 运行时、模型、工具、Android CI、Android App 控制和安全边界',
@@ -198,7 +198,7 @@ const zh = {
     link: '查看主仓库文档',
   },
   quickstart: {
-    kicker: 'QUICKSTART',
+    kicker: '快速上手',
     title: 'TUI 三步上手',
     sub: '终端优先；桌面版按需安装。',
     desktopTitle: '需要桌面版？',
@@ -231,7 +231,7 @@ const zh = {
     ] as Step[],
   },
   faq: {
-    kicker: 'FAQ',
+    kicker: '常见问答',
     title: '常见问题',
     sub: '还有别的问题？到 GitHub 提 issue。',
     items: [
