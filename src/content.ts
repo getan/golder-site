@@ -24,14 +24,6 @@ export interface Feature {
   body: string;
 }
 
-export interface Step {
-  title: string;
-  body: string;
-  codes: string[];
-  /** Render "or" between command alternatives instead of stacking them. */
-  codeJoin?: 'or';
-}
-
 export interface HeroStep {
   title: string;
   body: string;
@@ -61,7 +53,6 @@ const zh = {
       'golder 是 Go 编写的开源 AI 编码助手：先把 agent/shell/浏览器同屏的终端工作区跑起来，再按需使用原生桌面版；还有 Manager 多 worker 模式与 golder-extras 插件生态。',
   },
   nav: {
-    quickstart: '上手',
     highlights: '亮点',
     ecosystem: '生态',
     features: '特性',
@@ -197,38 +188,8 @@ const zh = {
     ],
     link: '查看主仓库文档',
   },
-  quickstart: {
-    kicker: '快速上手',
-    title: 'TUI 三步上手',
-    sub: '终端优先；桌面版按需安装。',
-    desktopTitle: '需要桌面版？',
-    desktopBody: '选择你的电脑版本下载安装。打开项目，在设置中配置模型与凭证即可开始。',
-    desktopAction: '下载桌面版',
-    macNoticeTitle: 'macOS 首次打开提示',
-    macNotice: '新版 macOS GUI 已使用 Developer ID 签名并经过 Apple 公证。首次打开时仍可能要求确认打开从互联网下载的应用。',
-    macNoticeLink: '查看 macOS 安装说明',
-    steps: [
-      {
-        title: '安装 CLI',
-        body: 'macOS / Linux 推荐一键脚本（顺带安装 ripgrep，并在 Linux 上检查 bubblewrap），也可以用 Homebrew；Windows 从 Releases 下载 .zip 或直接用桌面版。',
-        codes: [SITE.installCmd, 'brew install getan/tap/golder'],
-        codeJoin: 'or',
-      },
-      {
-        title: '配置凭证',
-        body: '默认网关 OpenCode 只需一个 API Key；也可以指向任意 OpenAI 兼容端点或本地 Ollama。',
-        codes: ['export OPENCODE_API_KEY=...'],
-      },
-      {
-        title: '在终端打开工作区',
-        body: 'golder workspace 打开 default：第一格是 agent，Ctrl+b c 开 shell，浏览器由 agent 按需打开；Ctrl+b d 只断开客户端，daemon 继续运行。golder workspace -s coding 进入另一套命名会话。已有 tuios / herdr / tmux 时，直接在它的 pane 里跑 golder。',
-        codes: [
-          'golder workspace',
-          'golder workspace -s coding   # 另一套命名会话',
-          'golder   # 已有复用器时：单个 agent',
-        ],
-      },
-    ] as Step[],
+  download: {
+    kicker: '桌面版',
   },
   faq: {
     kicker: '常见问答',
@@ -292,7 +253,6 @@ const en = {
       'An open-source AI coding agent in Go. Start with the agent/shell/browser terminal workspace, then use the desktop app when you need it; Manager mode and the golder-extras ecosystem are also built in.',
   },
   nav: {
-    quickstart: 'Quickstart',
     highlights: 'Highlights',
     ecosystem: 'Ecosystem',
     features: 'Features',
@@ -428,38 +388,8 @@ const en = {
     ],
     link: 'Read the project documentation',
   },
-  quickstart: {
-    kicker: 'QUICKSTART',
-    title: 'Start in the TUI',
-    sub: 'Terminal first; add the desktop app when you want it.',
-    desktopTitle: 'Need the desktop app?',
-    desktopBody: 'Choose the download for your computer. Open a project and configure a model and credential in Settings to start.',
-    desktopAction: 'Download desktop app',
-    macNoticeTitle: 'Opening the app on macOS',
-    macNotice: 'Recent macOS GUI packages are Developer ID signed and Apple-notarized. The first launch may still ask you to confirm opening an internet download.',
-    macNoticeLink: 'Read macOS installation details',
-    steps: [
-      {
-        title: 'Install the CLI',
-        body: 'The one-line script is recommended on macOS and Linux (installs ripgrep and checks bubblewrap on Linux); Homebrew works too. On Windows, download the CLI .zip from Releases or use the desktop package.',
-        codes: [SITE.installCmd, 'brew install getan/tap/golder'],
-        codeJoin: 'or',
-      },
-      {
-        title: 'Configure a credential',
-        body: 'The default gateway (OpenCode) needs a single API key; any OpenAI-compatible endpoint or a local Ollama works too.',
-        codes: ['export OPENCODE_API_KEY=...'],
-      },
-      {
-        title: 'Open a terminal workspace',
-        body: 'golder workspace opens the global default: the agent in the first pane, Ctrl+b c for a shell, and the agent opens the browser itself when needed. Ctrl+b d detaches; the daemon keeps running. golder workspace -s coding enters another named session from any directory. Already in tuios / herdr / tmux? Run golder in its pane instead.',
-        codes: [
-          'golder workspace',
-          'golder workspace -s coding   # another named session',
-          'golder   # already in a multiplexer: single agent',
-        ],
-      },
-    ] as Step[],
+  download: {
+    kicker: 'Desktop',
   },
   faq: {
     kicker: 'FAQ',

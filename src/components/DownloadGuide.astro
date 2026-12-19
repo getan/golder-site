@@ -61,7 +61,7 @@ const text = zh ? {
 };
 ---
 <div id="desktop-download" class="download-guide" data-ready={text.ready} data-unavailable={text.unavailable} data-failure={text.failure} data-recognized={text.recognized} data-unknown={text.unknown}>
-  <h4>{text.title}</h4>
+  <h2 class="download-title">{text.title}</h2>
   <p class="intro">{text.intro}</p>
   <p class="detected" data-detected aria-live="polite">{text.unknown}</p>
   <p class="status" data-status aria-live="polite">{text.loading}</p>
@@ -142,7 +142,7 @@ const text = zh ? {
 
 <style>
   .download-guide { scroll-margin-top: 88px; }
-  h4 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.02em; font-weight: 600; }
+  .download-title { margin: 0 0 6px; font-size: 16px; line-height: 1.4; letter-spacing: -0.02em; font-weight: 600; }
   .intro, .status, .detected, .security { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
   .detected { color: var(--text); font-weight: 600; }
   .systems { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }

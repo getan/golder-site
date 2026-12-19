@@ -9,6 +9,9 @@ const c = content[lang].hero;
 const arch = content[lang].architecture;
 const copyLabel = lang === 'zh' ? '复制' : 'Copy';
 const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
+const installDoc = lang === 'zh'
+  ? `${SITE.repo}/blob/master/README.zh-CN.md#安装`
+  : `${SITE.repo}/blob/master/README.md#install`;
 ---
 <aside class="star-offer">
   <div class="wrap">
@@ -53,7 +56,7 @@ const copiedLabel = lang === 'zh' ? '已复制' : 'Copied';
       </ol>
 
       <div class="cta-row">
-        <a class="btn primary" href="#quickstart">{c.ctaPrimary}</a>
+        <a class="btn primary" href={installDoc} target="_blank" rel="noopener">{c.ctaPrimary} ↗</a>
         <a class="btn" href="#desktop-download">{c.ctaDesktop} ↓</a>
         <a class="btn" href={SITE.repo} rel="noopener">{c.ctaSecondary} ↗</a>
       </div>

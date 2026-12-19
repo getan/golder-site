@@ -1,0 +1,18 @@
+---
+import { content, type Lang } from '../content';
+import DownloadGuide from './DownloadGuide.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = content[lang].download;
+---
+<section id="download">
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <DownloadGuide lang={lang} />
+    </div>
+  </div>
+</section>
