@@ -106,9 +106,9 @@ const zh = {
     ] as HeroStep[],
     starOffer: {
       repoLink: '给 Golder 点个 GitHub Star',
-      emailPrompt: '，把截图发到',
-      reply: '。收到后，我会通过邮件免费赠送你一个可使用一个月的 OpenCode Go Key。',
-      quotaNote: '赠送的 Key 使用共享额度，主要供支持者体验 OpenCode Go。个人开发不易，无法保证重度使用的体验，感谢理解。',
+      emailPrompt: '，把你自己使用 Golder 工作的截图发到',
+      reply: '，并注明 GitHub 用户名和一句你用它做了什么或测试了什么。审核通过后，我会回信赠送一个 Command Code GOAT 体验 Key。',
+      quotaNote: '限 50 个审核通过名额；人工审核，不保证通过。Key 使用共享额度，仅用于体验 Golder；个人开发不易，无法保证重度使用的体验。与 Command Code 官方无关。',
     },
     videoTitle: '终端工作区 — 浏览器与后端协作',
     videoCaption:
@@ -306,9 +306,9 @@ const en = {
     ] as HeroStep[],
     starOffer: {
       repoLink: 'Star Golder on GitHub',
-      emailPrompt: ' and email a screenshot showing your star to ',
-      reply: '. I’ll reply with a free OpenCode Go key you can use for one month.',
-      quotaNote: 'The keys draw from a shared quota and are mainly for supporters to try OpenCode Go. As a solo developer, I can’t guarantee a smooth experience for heavy users. Thanks for understanding.',
+      emailPrompt: ' and email a screenshot of Golder doing real work for you to ',
+      reply: ' with your GitHub username and one line about what you built or tested. If approved, I’ll reply with a Command Code GOAT trial key.',
+      quotaNote: 'Limited to 50 approved users. Manual review; approval isn’t guaranteed. The trial quota is shared, so please use it only to try Golder. I can’t guarantee a smooth experience for heavy users. Not affiliated with Command Code.',
     },
     videoTitle: 'Terminal workspace — browser and backend together',
     videoCaption:
