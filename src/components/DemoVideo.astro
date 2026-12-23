@@ -3,8 +3,17 @@
 interface Props {
   title: string;
   caption: string;
+  poster?: string;
+  mp4?: string;
+  webm?: string;
 }
-const { title, caption } = Astro.props;
+const {
+  title,
+  caption,
+  poster = '/demo/browser-backend-poster.jpg',
+  mp4 = '/demo/browser-backend.mp4',
+  webm = '/demo/browser-backend.webm',
+} = Astro.props;
 ---
 <div class="demo">
   <div class="demo-frame">
@@ -16,11 +25,11 @@ const { title, caption } = Astro.props;
       controls
       playsinline
       preload="metadata"
-      poster="/demo/browser-backend-poster.jpg"
+      poster={poster}
       aria-label={caption}
     >
-      <source src="/demo/browser-backend.mp4" type="video/mp4" />
-      <source src="/demo/browser-backend.webm" type="video/webm" />
+      <source src={mp4} type="video/mp4" />
+      <source src={webm} type="video/webm" />
     </video>
   </div>
   <div class="demo-caption">{caption}</div>
