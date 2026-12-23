@@ -50,11 +50,11 @@ const c = content[lang].ecosystem;
     </div>
     <p class="eco-link"><a href={SITE.extras} rel="noopener">{c.extrasLink} ↗</a></p>
 
-    <div class="manager-card">
-      <h3>{c.managerTitle}</h3>
-      <p>{c.managerBody}</p>
-      <pre class="codeblock"><span class="p">$</span> {c.managerCmd}</pre>
-      <p class="eco-link"><a href={c.managerHref} rel="noopener">{c.managerLink} ↗</a></p>
+    <div class="swarm-card">
+      <h3>{c.swarmTitle}</h3>
+      <p>{c.swarmBody}</p>
+      <pre class="codeblock"><span class="p">›</span> {c.swarmCmd}</pre>
+      <p class="eco-link"><a href={c.swarmHref} rel="noopener">{c.swarmLink} ↗</a></p>
     </div>
     </div>
   </div>
@@ -71,8 +71,8 @@ const c = content[lang].ecosystem;
   .eco-cmd .p { color: var(--green-bright); }
   .eco-link { margin: 18px 0 0; font-size: 13.5px; }
   .card h3 a { font-family: var(--mono); font-size: 14px; letter-spacing: -0.01em; }
-  .manager-card { margin-top: 42px; padding: 28px; border-radius: 6px; border: 1px solid var(--border-soft); background: var(--panel); }
-  .manager-card h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.025em; font-weight: 600; }
-  .manager-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-  .manager-card .codeblock { margin: 18px 0 0; max-width: 460px; }
+  .swarm-card { margin-top: 42px; padding: 28px; border-radius: 6px; border: 1px solid var(--border-soft); background: var(--panel); }
+  .swarm-card h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.025em; font-weight: 600; }
+  .swarm-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+  .swarm-card .codeblock { margin: 18px 0 0; max-width: 460px; }
 </style>

@@ -50,7 +50,7 @@ const zh = {
   meta: {
     title: 'golder — 终端优先的开源 AI 编码助手',
     description:
-      'golder 是 Go 编写的开源 AI 编码助手：先把 agent/shell/浏览器同屏的终端工作区跑起来，再按需使用原生桌面版；还有 Manager 多 worker 模式与 golder-extras 插件生态。',
+      'golder 是 Go 编写的开源 AI 编码助手：先把 agent/shell/浏览器同屏的终端工作区跑起来，再按需使用原生桌面版；还有当前会话内的 Swarm 协作与 golder-extras 插件生态。',
   },
   nav: {
     highlights: '亮点',
@@ -117,11 +117,11 @@ const zh = {
   highlights: {
     kicker: '核心亮点',
     title: '与其他 agent 不同的地方',
-    sub: '原生多端、同屏工作区、Manager 模式与插件应用生态。',
+    sub: '原生多端、同屏工作区、会话内 Swarm 协作与插件应用生态。',
     items: [
       { icon: 'box', title: 'TUI 工作区：agent、shell、浏览器同屏', body: 'golder workspace 一个面板里改代码、跑测试、操作浏览器；预设与 snapshot 把多 pane 上下文一次交给模型，命名会话各有独立 daemon。' },
       { icon: 'box', title: '桌面版和 Android App 按需使用', body: '同一个 Go Agent 核心驱动原生桌面 GUI、Android App 与终端；Android 通过 JNI 在手机上运行，并可构建、下载、安装 APK。' },
-      { icon: 'box', title: 'Manager 模式', body: 'golder manager 让 Manager 会话评审 worker 证据、给建议、派发任务并跟踪进度；同一仓库单写租约，桌面 GUI 提供只读 Mgr 总览。' },
+      { icon: 'box', title: 'Swarm 协作', body: '在当前会话输入 /swarm，让当前 agent 作为协调者派发独立任务；协调者与 worker 共享项目目录，worker 树展示进度与评审状态。Swarm 目前提供终端界面。' },
       { icon: 'globe', title: '应用插件生态', body: '第一方 golder-lark（飞书/Lark + Meegle）与 golder-docx；golder-extras 提供 Telegram、网易云音乐、哔哩哔哩、微博、雪球客户端，作为普通 MCP 接入。' },
       { icon: 'terminal', title: '桌面 Computer Use', body: 'GUI 直接观察并操作你选定的桌面窗口与浏览器，点击、输入前先获得授权。' },
       { icon: 'shield', title: '安全边界是默认值', body: '权限模式、审批、路径授权和 OS 沙箱约束每次调用；网络按次授权，凭据在到达模型前脱敏。' },
@@ -159,11 +159,11 @@ const zh = {
       { name: 'golder-xueqiu', desc: '雪球：行情、信息流与扫码登录。', href: `${SITE.extras}/tree/main/xueqiu`, cmd: 'golder-xueqiu connect' },
     ] as EcoItem[],
     extrasLink: '打开 golder-extras 仓库',
-    managerTitle: 'Manager 模式',
-    managerBody: 'golder manager 打开 Manager 会话与 TUI：评审 worker 证据、给建议、派发任务、跟踪进度，并强制同一仓库只有一个写租约。worker 是 workspace 里的 agent pane；桌面 GUI 有只读 Mgr 快照。评审不是运行时审批，Manager 不会替你批准工具调用或合并。',
-    managerCmd: 'golder manager',
-    managerLink: '查看 Manager 设计文档',
-    managerHref: `${SITE.repo}/blob/master/docs/golder-manager.md`,
+    swarmTitle: 'Swarm 协作',
+    swarmBody: '启动 golder 后输入 /swarm 开启当前会话的 Swarm：当前 agent 作为协调者派发独立任务，worker 共享项目目录（并发写入不保证无冲突，请划分文件范围）；再次输入 /swarm 或按 F7 打开 worker 树查看进度，并按 a（通过）或 x（拒绝）确认评审结果。评审不是运行时工具审批，无人值守 worker 遇到必须由人决定的操作会停止等待。Swarm 目前提供终端界面，关闭视图不会停止 worker。',
+    swarmCmd: '/swarm',
+    swarmLink: '查看 Swarm 指南',
+    swarmHref: `${SITE.repo}/blob/master/docs/swarm.md`,
   },
   architecture: {
     kicker: '架构一览',
@@ -250,7 +250,7 @@ const en = {
   meta: {
     title: 'golder — a terminal-first open-source AI coding agent',
     description:
-      'An open-source AI coding agent in Go. Start with the agent/shell/browser terminal workspace, then use the desktop app when you need it; Manager mode and the golder-extras ecosystem are also built in.',
+      'An open-source AI coding agent in Go. Start with the agent/shell/browser terminal workspace, then use the desktop app when you need it; session-scoped Swarm coordination and the golder-extras ecosystem are also built in.',
   },
   nav: {
     highlights: 'Highlights',
@@ -317,11 +317,11 @@ const en = {
   highlights: {
     kicker: 'WHY GOLDER',
     title: 'What sets golder apart',
-    sub: 'Native surfaces, one-panel workspace, Manager mode and an app ecosystem.',
+    sub: 'Native surfaces, one-panel workspace, session-scoped Swarm coordination and an app ecosystem.',
     items: [
       { icon: 'box', title: 'TUI workspace: agent, shell and browser in one panel', body: 'golder workspace patches code, runs tests and drives the browser together; presets and snapshot hand the model every pane’s context at once, and named sessions get their own daemon.' },
       { icon: 'box', title: 'Desktop and Android when you want them', body: 'One Go Agent core drives the native desktop GUI, Android app and terminal; Android runs the shared Agent over JNI and can build, download and install APKs.' },
-      { icon: 'box', title: 'Manager mode', body: 'golder manager reviews worker evidence, advises, assigns tasks and tracks progress; one write lease per repository, with a read-only Mgr overview in the desktop GUI.' },
+      { icon: 'box', title: 'Swarm coordination', body: 'Enter /swarm in the current session to let the active agent coordinate and delegate independent tasks. Coordinator and workers share the project tree, and the worker tree shows progress and review state. Swarm currently runs in the terminal UI.' },
       { icon: 'globe', title: 'App and plug-in ecosystem', body: 'First-party golder-lark (Feishu/Lark + Meegle) and golder-docx; golder-extras adds Telegram, NetEase Cloud Music, Bilibili, Weibo and Xueqiu clients as ordinary MCP sources.' },
       { icon: 'terminal', title: 'Desktop Computer Use', body: 'The GUI observes and operates a user-selected desktop window and the browser, asking before clicks and typing.' },
       { icon: 'shield', title: 'A real security boundary by default', body: 'Permission modes, approvals, path grants and OS sandboxing govern each call; network is per-call and secrets are redacted before reaching the model.' },
@@ -359,11 +359,11 @@ const en = {
       { name: 'golder-xueqiu', desc: 'Xueqiu: quotes, feed and QR login.', href: `${SITE.extras}/tree/main/xueqiu`, cmd: 'golder-xueqiu connect' },
     ] as EcoItem[],
     extrasLink: 'Open the golder-extras repository',
-    managerTitle: 'Manager mode',
-    managerBody: 'golder manager opens a Manager session and TUI: it reviews worker evidence, advises, assigns tasks, tracks progress and enforces one write lease per repository. Workers are agent panes in the workspace; the desktop GUI has a read-only Mgr snapshot. Reviews are not runtime approvals: Manager never approves tool calls or merges for you.',
-    managerCmd: 'golder manager',
-    managerLink: 'Read the Manager design',
-    managerHref: `${SITE.repo}/blob/master/docs/golder-manager.md`,
+    swarmTitle: 'Swarm coordination',
+    swarmBody: 'Start golder and enter /swarm to enable Swarm for the current conversation: the active agent coordinates and delegates independent tasks while workers share the project tree (concurrent writes are not conflict-free; assign non-overlapping file scopes). Enter /swarm again or press F7 to open the worker tree, and confirm a completed task\'s review with a or x. Reviews are not runtime tool approvals; unattended workers stop when a person\'s decision is required. Swarm currently runs in the terminal UI, and closing its view does not stop its workers.',
+    swarmCmd: '/swarm',
+    swarmLink: 'Read the Swarm guide',
+    swarmHref: `${SITE.repo}/blob/master/docs/swarm.md`,
   },
   architecture: {
     kicker: 'UNDER THE HOOD',
