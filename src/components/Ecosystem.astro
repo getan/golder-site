@@ -1,6 +1,5 @@
 ---
 import { content, SITE, type Lang } from '../content';
-import DemoVideo from './DemoVideo.astro';
 
 interface Props {
   lang: Lang;
@@ -50,20 +49,6 @@ const c = content[lang].ecosystem;
       ))}
     </div>
     <p class="eco-link"><a href={SITE.extras} rel="noopener">{c.extrasLink} ↗</a></p>
-
-    <div id="swarm" class="swarm-card">
-      <h3>{c.swarmTitle}</h3>
-      <p>{c.swarmBody}</p>
-      <DemoVideo
-        title={c.swarmVideoTitle}
-        caption={c.swarmVideoCaption}
-        poster="/demo/swarm-demo-poster.jpg"
-        mp4="/demo/swarm-demo.mp4"
-        webm="/demo/swarm-demo.webm"
-      />
-      <pre class="codeblock"><span class="p">›</span> {c.swarmCmd}</pre>
-      <p class="eco-link"><a href={c.swarmHref} rel="noopener">{c.swarmLink} ↗</a></p>
-    </div>
     </div>
   </div>
 </section>
@@ -79,10 +64,4 @@ const c = content[lang].ecosystem;
   .eco-cmd .p { color: var(--green-bright); }
   .eco-link { margin: 18px 0 0; font-size: 13.5px; }
   .card h3 a { font-family: var(--mono); font-size: 14px; letter-spacing: -0.01em; }
-  .swarm-card { margin-top: 42px; padding: 28px; border-radius: 6px; border: 1px solid var(--border-soft); background: var(--panel); }
-  .swarm-card h3 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.025em; font-weight: 600; }
-  .swarm-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-  .swarm-card .demo { margin: 22px 0 0; max-width: none; }
-  .swarm-card .demo-caption { text-align: left; margin-top: 10px; }
-  .swarm-card .codeblock { margin: 18px 0 0; max-width: 460px; }
 </style>

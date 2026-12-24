@@ -3,7 +3,7 @@ import { SITE, langPath, type Lang } from '../content';
 
 interface Props {
   lang: Lang;
-  nav: { demo: string; features: string; highlights: string; ecosystem: string; architecture: string; faq: string; github: string; switch: string };
+  nav: { demo: string; features: string; highlights: string; swarm: string; ecosystem: string; architecture: string; faq: string; download: string; github: string; switch: string };
   path: string;
 }
 const { lang, nav, path } = Astro.props;
@@ -23,9 +23,10 @@ const latestLabel = lang === 'zh' ? '最新版' : 'latest';
       </span>
     </a>
     <nav class="nav">
-      <a href="#ecosystem" class="hide-sm">{nav.ecosystem}</a>
       <a href="#highlights" class="hide-sm">{nav.highlights}</a>
+      <a href="#swarm" class="hide-sm">{nav.swarm}</a>
       <a href="#architecture" class="hide-sm">{nav.architecture}</a>
+      <a href="#ecosystem" class="hide-sm">{nav.ecosystem}</a>
       <a href="#faq" class="hide-sm">{nav.faq}</a>
       <a class="nav-github" href={SITE.repo} rel="noopener">GitHub ↗</a>
       <a class="nav-lang" href={otherPath} hreflang={other}>{nav.switch}</a>

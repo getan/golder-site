@@ -1,0 +1,40 @@
+---
+import { content, type Lang } from '../content';
+import DemoVideo from './DemoVideo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = content[lang].swarm;
+---
+<section id="swarm">
+  <div class="wrap section-grid">
+    <aside class="section-aside"><p class="kicker">{c.kicker}</p></aside>
+    <div class="section-content">
+      <div class="section-head">
+        <h2>{c.swarmTitle}</h2>
+        <p class="section-sub">{c.swarmBody}</p>
+      </div>
+      <div class="swarm-video">
+        <DemoVideo
+          title={c.swarmVideoTitle}
+          caption={c.swarmVideoCaption}
+          poster="/demo/swarm-demo-poster.jpg"
+          mp4="/demo/swarm-demo.mp4"
+          webm="/demo/swarm-demo.webm"
+        />
+      </div>
+      <pre class="codeblock"><span class="p">›</span> {c.swarmCmd}</pre>
+      <p class="swarm-link"><a href={c.swarmHref} rel="noopener">{c.swarmLink} ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .swarm-video { max-width: 900px; }
+  .swarm-video :global(.demo) { margin: 0; }
+  .swarm-video :global(.demo-caption) { text-align: left; }
+  .codeblock { margin: 22px 0 0; max-width: 460px; }
+  .swarm-link { margin: 18px 0 0; font-size: 13.5px; }
+</style>

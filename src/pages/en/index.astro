@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Ecosystem from '../../components/Ecosystem.astro';
 import Highlights from '../../components/Highlights.astro';
+import Swarm from '../../components/Swarm.astro';
 import Architecture from '../../components/Architecture.astro';
 import Features from '../../components/Features.astro';
 import Download from '../../components/Download.astro';
@@ -46,10 +47,11 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <Hero lang={lang} />
-  <Ecosystem lang={lang} />
   <Highlights lang={lang} />
+  <Swarm lang={lang} />
   <Architecture lang={lang} />
   <Features lang={lang} />
+  <Ecosystem lang={lang} />
   <Download lang={lang} />
   <Faq lang={lang} />
 </Base>

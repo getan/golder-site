@@ -54,6 +54,7 @@ const zh = {
   },
   nav: {
     highlights: '亮点',
+    swarm: 'Swarm',
     ecosystem: '生态',
     features: '特性',
     demo: '演示',
@@ -159,6 +160,9 @@ const zh = {
       { name: 'golder-xueqiu', desc: '雪球：行情、信息流与扫码登录。', href: `${SITE.extras}/tree/main/xueqiu`, cmd: 'golder-xueqiu connect' },
     ] as EcoItem[],
     extrasLink: '打开 golder-extras 仓库',
+  },
+  swarm: {
+    kicker: '多 Agent 协作',
     swarmTitle: 'Swarm 协作',
     swarmBody: '启动 golder 后输入 /swarm 开启当前会话的 Swarm：当前 agent 作为协调者派发独立任务，worker 共享项目目录（并发写入不保证无冲突，请划分文件范围）；再次输入 /swarm 或按 F7 打开 worker 树查看进度。worker 结果由协调者自动评审并记录；只有权限或安全决策需要用户介入。评审不是运行时工具审批，无人值守 worker 遇到必须由人决定的操作会停止等待。Swarm 目前提供终端界面，关闭视图不会停止 worker。',
     swarmVideoTitle: 'Swarm · /swarm + worker tree',
@@ -256,6 +260,7 @@ const en = {
   },
   nav: {
     highlights: 'Highlights',
+    swarm: 'Swarm',
     ecosystem: 'Ecosystem',
     features: 'Features',
     demo: 'Demo',
@@ -361,6 +366,9 @@ const en = {
       { name: 'golder-xueqiu', desc: 'Xueqiu: quotes, feed and QR login.', href: `${SITE.extras}/tree/main/xueqiu`, cmd: 'golder-xueqiu connect' },
     ] as EcoItem[],
     extrasLink: 'Open the golder-extras repository',
+  },
+  swarm: {
+    kicker: 'MULTI-AGENT',
     swarmTitle: 'Swarm coordination',
     swarmBody: 'Start golder and enter /swarm to enable Swarm for the current conversation: the active agent coordinates and delegates independent tasks while workers share the project tree (concurrent writes are not conflict-free; assign non-overlapping file scopes). Enter /swarm again or press F7 to open the worker tree. The coordinator reviews worker results itself and records the verdict; the user is involved only for permission or security decisions. Reviews are not runtime tool approvals; unattended workers stop when a person\'s decision is required. Swarm currently runs in the terminal UI, and closing its view does not stop its workers.',
     swarmVideoTitle: 'Swarm · /swarm + worker tree',
