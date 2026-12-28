@@ -12,7 +12,6 @@ export const SITE = {
   issues: 'https://github.com/getan/golder/issues',
   changelog: 'https://github.com/getan/golder/blob/master/CHANGELOG.md',
   siteRepo: 'https://github.com/getan/golder-site',
-  contactEmail: 'getanhkhappy@163.com',
   // install.sh 由 CI 从主仓库镜像到本站（同一份源码，脚本自带 sha256 校验）；
   // 站点域名对大陆网络更友好，raw.githubusercontent.com 时常不可达。
   installCmd: 'curl -fsSL https://golder-cli.pages.dev/install.sh | sh',
@@ -105,15 +104,22 @@ const zh = {
         copy: true,
       },
     ] as HeroStep[],
-    starOffer: {
-      repoLink: '给 Golder 点个 GitHub Star',
-      emailPrompt: '，把 Star 截图和你自己使用 Golder 工作的截图一起发到',
-      reply: '，并注明 GitHub 用户名和一句你用它做了什么或测试了什么。审核通过后，我会回信赠送一个 Command Code GOAT 体验 Key。',
-      quotaNote: '限 50 个审核通过名额；人工审核，不保证通过。Key 使用共享额度，仅用于体验 Golder；个人开发不易，无法保证重度使用的体验。与 Command Code 官方无关。',
-    },
     videoTitle: '终端工作区 — 浏览器与后端协作',
     videoCaption:
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
+  },
+  gateway: {
+    kicker: '体验 KEY',
+    title: '用 golder-gateway 体验 Key',
+    body: '拿到体验 Key 后，三步完成配置：',
+    steps: [
+      '在项目目录运行 golder。',
+      '输入 /provider，选择列表最上方的 golder-gateway。',
+      '在掩码提示符粘贴体验 Key 并回车；Golder 会保存 Key、切换到 golder-gateway，默认模型为 deepseek-v4.1-flash。',
+    ],
+    envHint: '也可以在启动前设置环境变量 GOLDER_GATEWAY_API_KEY="<your-key>"。',
+    videoTitle: 'golder-gateway 体验 Key · /provider',
+    videoCaption: 'PTY 实录：/provider → 选择 golder-gateway → 粘贴体验 Key（掩码）→ 保存并切换。',
   },
   highlights: {
     kicker: '核心亮点',
@@ -311,15 +317,22 @@ const en = {
         copy: true,
       },
     ] as HeroStep[],
-    starOffer: {
-      repoLink: 'Star Golder on GitHub',
-      emailPrompt: ' and email both a screenshot showing your star and a screenshot of Golder doing real work for you to ',
-      reply: ' with your GitHub username and one line about what you built or tested. If approved, I’ll reply with a Command Code GOAT trial key.',
-      quotaNote: 'Limited to 50 approved users. Manual review; approval isn’t guaranteed. The trial quota is shared, so please use it only to try Golder. I can’t guarantee a smooth experience for heavy users. Not affiliated with Command Code.',
-    },
     videoTitle: 'Terminal workspace — browser and backend together',
     videoCaption:
       'A real session: the agent develops and checks a backend while using the browser in the same workspace (3:31, 4× speed).',
+  },
+  gateway: {
+    kicker: 'TRIAL KEY',
+    title: 'Use a golder-gateway trial key',
+    body: 'With a golder-gateway trial key, three steps:',
+    steps: [
+      'Run golder in your project.',
+      'Enter /provider and choose golder-gateway at the top of the picker.',
+      'Paste the trial key at the masked prompt and press Enter; Golder saves it, switches to golder-gateway, and uses deepseek-v4.1-flash.',
+    ],
+    envHint: 'You can also set GOLDER_GATEWAY_API_KEY="<your-key>" before launching Golder.',
+    videoTitle: 'golder-gateway trial key · /provider',
+    videoCaption: 'PTY recording: /provider → choose golder-gateway → paste the masked trial key → save and switch.',
   },
   highlights: {
     kicker: 'WHY GOLDER',

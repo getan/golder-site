@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import GatewayDemo from '../components/GatewayDemo.astro';
 import Ecosystem from '../components/Ecosystem.astro';
 import Highlights from '../components/Highlights.astro';
 import Swarm from '../components/Swarm.astro';
@@ -41,6 +42,7 @@ const jsonLd = {
 ---
 <Base lang={lang} path="/" title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
   <Hero lang={lang} />
+  <GatewayDemo lang={lang} />
   <Highlights lang={lang} />
   <Swarm lang={lang} />
   <Architecture lang={lang} />
