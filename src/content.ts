@@ -86,18 +86,6 @@ const zh = {
         copy: true,
       },
       {
-        title: '配置模型 Key',
-        body: 'OpenCode Go 是默认网关；macOS 用 ~/.zshrc，Linux 用 ~/.bashrc。DashScope 用 DASHSCOPE_API_KEY，并在 ~/.golder/config.toml 设 provider=dashscope、model=qwen3.7-plus。',
-        code: [
-          '# macOS (zsh)',
-          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.zshrc',
-          'source ~/.zshrc',
-          '# Linux (bash)',
-          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.bashrc',
-          'source ~/.bashrc',
-        ].join('\n'),
-      },
-      {
         title: '进入项目并打开 workspace',
         body: '先进入项目目录；Ctrl+b d 脱离，再次运行接回。',
         code: 'cd ~/src/my-project && golder workspace',
@@ -109,15 +97,10 @@ const zh = {
       '真实录制：agent 在同一工作区开发、验证后端并操作浏览器（3 分 31 秒，4 倍速）。',
   },
   gateway: {
-    kicker: '体验 KEY',
     title: '用 golder-gateway 体验 Key',
-    body: '拿到体验 Key 后，三步完成配置：',
-    steps: [
-      '在项目目录运行 golder。',
-      '输入 /provider，选择列表最上方的 golder-gateway。',
-      '在掩码提示符粘贴体验 Key 并回车；Golder 会保存 Key、切换到 golder-gateway，默认模型为 deepseek-v4.1-flash。',
-    ],
+    body: '拿到体验 Key 后，运行 golder，输入 /provider，选择列表最上方的 golder-gateway，粘贴 Key 并回车。保存后会自动切换 provider，默认模型为 deepseek-v4.1-flash。',
     envHint: '也可以在启动前设置环境变量 GOLDER_GATEWAY_API_KEY="<your-key>"。',
+    proxyHint: '大陆用户需要先让 golder-gateway 走代理（设置 GOLDER_PROXY，或运行 /proxy url http://127.0.0.1:7897），然后执行 /proxy golder-gateway on。',
     videoTitle: 'golder-gateway 体验 Key · /provider',
     videoCaption: 'PTY 实录：/provider → 选择 golder-gateway → 粘贴体验 Key（掩码）→ 保存并切换。',
   },
@@ -299,18 +282,6 @@ const en = {
         copy: true,
       },
       {
-        title: 'Configure a model key',
-        body: 'OpenCode Go is the default gateway; use ~/.zshrc on macOS or ~/.bashrc on Linux. For DashScope, set DASHSCOPE_API_KEY and add provider=dashscope, model=qwen3.7-plus to ~/.golder/config.toml.',
-        code: [
-          '# macOS (zsh)',
-          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.zshrc',
-          'source ~/.zshrc',
-          '# Linux (bash)',
-          'echo \'export OPENCODE_API_KEY="<your-key>"\' >> ~/.bashrc',
-          'source ~/.bashrc',
-        ].join('\n'),
-      },
-      {
         title: 'Open your project in the workspace',
         body: 'Change into the project first; Ctrl+b d detaches, run it again to reattach.',
         code: 'cd ~/src/my-project && golder workspace',
@@ -322,15 +293,10 @@ const en = {
       'A real session: the agent develops and checks a backend while using the browser in the same workspace (3:31, 4× speed).',
   },
   gateway: {
-    kicker: 'TRIAL KEY',
     title: 'Use a golder-gateway trial key',
-    body: 'With a golder-gateway trial key, three steps:',
-    steps: [
-      'Run golder in your project.',
-      'Enter /provider and choose golder-gateway at the top of the picker.',
-      'Paste the trial key at the masked prompt and press Enter; Golder saves it, switches to golder-gateway, and uses deepseek-v4.1-flash.',
-    ],
+    body: 'With a golder-gateway trial key, run golder, enter /provider, choose golder-gateway at the top of the picker, paste the key, and press Enter. Golder saves it, switches to golder-gateway, and uses deepseek-v4.1-flash.',
     envHint: 'You can also set GOLDER_GATEWAY_API_KEY="<your-key>" before launching Golder.',
+    proxyHint: 'Mainland China users need to route golder-gateway through a proxy (set GOLDER_PROXY or run /proxy url http://127.0.0.1:7897), then run /proxy golder-gateway on.',
     videoTitle: 'golder-gateway trial key · /provider',
     videoCaption: 'PTY recording: /provider → choose golder-gateway → paste the masked trial key → save and switch.',
   },
