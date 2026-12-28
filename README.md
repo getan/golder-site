@@ -1,7 +1,7 @@
 # golder-site
 
 [golder](https://github.com/getan/golder) 的官网 —— **独立项目**，部署在 Cloudflare Pages：
-**<https://golder-cli.pages.dev>**（中文默认，`/en/` 英文）。
+**<https://golder-cli.pages.dev>**（英文默认，`/zh/` 中文）。
 
 ## 与主仓库的边界
 

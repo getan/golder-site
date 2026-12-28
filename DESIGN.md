@@ -43,7 +43,7 @@ golder 的传播入口目前只有 GitHub README：没有独立的"门面"，安
 - **GitHub Actions + `wrangler pages deploy`（Direct Upload）**，不用 Cloudflare
   git 集成：构建与发布完全在 GitHub 侧，换仓库/换账号零影响；
   CI 里有一条断言：部署结果必须恰好落在 `golder-cli.pages.dev` 上（防撞名静默加前缀）。
-- **i18n 用目录路由**（`/` 中文、`/en/` 英文），不引框架级 i18n：两页 + 一个
+- **i18n 用目录路由**（英文默认 `/`、中文 `/zh/`），不引框架级 i18n：两页 + 一个
   `content.ts` 文案表，改文案只改一个文件。
 
 ## Rationale / 理由与取舍
@@ -54,7 +54,7 @@ golder 的传播入口目前只有 GitHub README：没有独立的"门面"，安
   将来两个小接口（Pages Functions 就是 Workers 运行时），且迁移路径畅通
   （同一份 dist + 十几行配置即可搬走）。**被放弃的方案**：Workers Static Assets
   （地址不可用）、Cloudflare git 集成（构建被平台锁定）、Next.js（为静态站引入 SSR 是杀鸡用牛刀）。
-- **中文默认**：与主仓库 README 的语言权重一致；英文站 `/en/` 用 hreflang 互指。
+- **英文默认**：`/` 提供英文站，中文站迁到 `/zh/`，两页用 hreflang 互指，`x-default` 指向英文。
 - **不做对比攻击表**（vs 同类工具）：事实易过时且引战，改用"适合谁"的中性表述。
 - **演示先放"示意终端"而非录制视频**：先把骨架与文案跑通；真机录制（VHS）放进 M1，
   避免 M0 被录屏工具链拖住。

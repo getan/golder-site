@@ -10,7 +10,7 @@ import Download from '../../components/Download.astro';
 import Faq from '../../components/Faq.astro';
 import { content, SITE, stripTags } from '../../content';
 
-const lang = 'en' as const;
+const lang = 'zh' as const;
 const t = content[lang];
 
 const jsonLd = {
@@ -39,13 +39,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base
-  lang={lang}
-  path="/en/"
-  title={t.meta.title}
-  description={t.meta.description}
-  jsonLd={jsonLd}
->
+<Base lang={lang} path="/zh/" title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
   <Hero lang={lang} />
   <Highlights lang={lang} />
   <Swarm lang={lang} />

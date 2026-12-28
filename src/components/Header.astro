@@ -1,16 +1,14 @@
 ---
-import { SITE, langPath, type Lang } from '../content';
+import { SITE, langPath, otherLang, type Lang } from '../content';
 
 interface Props {
   lang: Lang;
   nav: { demo: string; features: string; highlights: string; swarm: string; ecosystem: string; architecture: string; faq: string; download: string; github: string; switch: string };
-  path: string;
 }
-const { lang, nav, path } = Astro.props;
-const other = lang === 'en' ? 'zh' : 'en';
-// 语言切换：跳到同一页面的另一语言版本
-const zhPath = path.startsWith('/en') ? path.slice(3) || '/' : path;
-const otherPath = other === 'en' ? `/en${zhPath === '/' ? '/' : zhPath}` : zhPath;
+const { lang, nav } = Astro.props;
+const other = otherLang(lang);
+// 语言切换：英文默认在 /，中文在 /zh/
+const otherPath = langPath(other);
 const latestLabel = lang === 'zh' ? '最新版' : 'latest';
 ---
 <header class="site-header">

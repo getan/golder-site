@@ -6,7 +6,7 @@ import '../styles/global.css';
 
 interface Props {
   lang: Lang;
-  path: string; // 当前页路径，如 "/" 或 "/en/"
+  path: string; // 当前页路径，如 "/" 或 "/zh/"
   title: string;
   description: string;
   jsonLd?: Record<string, unknown>;
@@ -20,11 +20,9 @@ const goatcounter = import.meta.env.PROD
   : '';
 const canonical = new URL(path, SITE.url).href;
 
-// hreflang：中英互指，x-default 指向中文（与主仓 README 的语言权重一致）
-const zhPath = path.startsWith('/en') ? path.slice(3) || '/' : path;
-const enPath = `/en${zhPath === '/' ? '/' : zhPath}`;
-const zhUrl = new URL(zhPath, SITE.url).href;
-const enUrl = new URL(enPath, SITE.url).href;
+// hreflang: English is the default at /, Chinese lives at /zh/.
+const enUrl = new URL('/', SITE.url).href;
+const zhUrl = new URL('/zh/', SITE.url).href;
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
@@ -36,9 +34,9 @@ const enUrl = new URL(enPath, SITE.url).href;
     <meta name="theme-color" content="#f7f5ef" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="golder" />
     <meta property="og:title" content={title} />
@@ -55,7 +53,7 @@ const enUrl = new URL(enPath, SITE.url).href;
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <Header lang={lang} nav={t.nav} path={path} />
+    <Header lang={lang} nav={t.nav} />
     <main>
       <slot />
     </main>

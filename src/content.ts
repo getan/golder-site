@@ -440,7 +440,7 @@ const en = {
 export const content = { zh, en };
 
 export function langPath(lang: Lang, path = '/'): string {
-  return lang === 'en' ? `/en${path === '/' ? '/' : path}` : path;
+  return lang === 'zh' ? `/zh${path === '/' ? '/' : path}` : path;
 }
 
 export function otherLang(lang: Lang): Lang {

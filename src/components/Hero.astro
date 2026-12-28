@@ -54,15 +54,6 @@ const installDoc = lang === 'zh'
           <div class="hero-step-body">
             <h2>{gw.title}</h2>
             <p>{gw.body}</p>
-            <div class="hero-gateway-video">
-              <DemoVideo
-                title={gw.videoTitle}
-                caption={gw.videoCaption}
-                poster="/demo/golder-gateway-demo-poster.jpg"
-                mp4="/demo/golder-gateway-demo.mp4"
-                webm="/demo/golder-gateway-demo.webm"
-              />
-            </div>
             <p class="hero-gateway-hint">{gw.envHint}</p>
             <p class="hero-gateway-hint">{gw.proxyHint}</p>
           </div>
@@ -77,6 +68,15 @@ const installDoc = lang === 'zh'
     </div>
 
     <div class="hero-visual">
+      <div class="hero-gateway-video">
+        <DemoVideo
+          title={gw.videoTitle}
+          caption={gw.videoCaption}
+          poster="/demo/golder-gateway-demo-poster.jpg"
+          mp4="/demo/golder-gateway-demo.mp4"
+          webm="/demo/golder-gateway-demo.webm"
+        />
+      </div>
       <figure class="hero-shot">
         <a class="hero-link" href="#demo">
           <div class="preview-window">
@@ -126,10 +126,12 @@ const installDoc = lang === 'zh'
 </section>
 
 <style>
-  .hero-gateway-video { margin-top: 10px; }
+  .hero-visual { align-items: center; gap: 20px; }
+  .hero-gateway-video,
+  .hero-visual .hero-shot { width: 100%; max-width: 400px; }
   .hero-gateway-video :global(.demo) { margin: 0; }
-  .hero-gateway-video :global(.demo-frame .bar) { padding: 7px 10px; }
-  .hero-gateway-video :global(.demo-caption) { text-align: left; font-size: 11.5px; margin-top: 8px; }
+  .hero-gateway-video :global(.demo-frame) { box-shadow: 0 20px 48px rgba(31, 29, 24, 0.10); }
+  .hero-visual figcaption { justify-content: center; text-align: center; }
   .hero-step .hero-gateway-hint { margin-top: 6px; font-size: 12px; color: var(--dim); }
 </style>
 

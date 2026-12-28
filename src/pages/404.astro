@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { content, langPath, SITE } from '../content';
 
-const lang = 'zh' as const;
+const lang = 'en' as const;
 const t = content[lang].notFound;
 ---
 <Base lang={lang} path="/404" title={content[lang].meta.title} description={content[lang].meta.description}>
