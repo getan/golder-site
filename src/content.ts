@@ -98,7 +98,7 @@ const zh = {
   },
   gateway: {
     title: '用 golder-gateway 体验 Key',
-    body: '拿到体验 Key 后，运行 golder，输入 /provider，选择列表最上方的 golder-gateway，粘贴 Key 并回车。保存后会自动切换 provider，默认模型为 deepseek-v4.1-flash。',
+    body: '新用户 Star Golder 项目后，发送 Star 截图到 getanhkhappy@163.com 获取 golder-gateway 体验 Key。拿到体验 Key 后，运行 golder，输入 /provider，选择列表最上方的 golder-gateway，粘贴 Key 并回车。保存后会自动切换 provider，默认模型为 deepseek-v4.1-flash。',
     envHint: '也可以在启动前设置环境变量 GOLDER_GATEWAY_API_KEY="<your-key>"。',
     proxyHint: '大陆用户需要先让 golder-gateway 走代理（设置 GOLDER_PROXY，或运行 /proxy url http://127.0.0.1:7897），然后执行 /proxy golder-gateway on。',
     videoTitle: 'golder-gateway 体验 Key · /provider',
@@ -294,7 +294,7 @@ const en = {
   },
   gateway: {
     title: 'Use a golder-gateway trial key',
-    body: 'With a golder-gateway trial key, run golder, enter /provider, choose golder-gateway at the top of the picker, paste the key, and press Enter. Golder saves it, switches to golder-gateway, and uses deepseek-v4.1-flash.',
+    body: 'New users: star the Golder project on GitHub, then email a screenshot of your star to getanhkhappy@163.com to get a golder-gateway trial key. Then run golder, enter /provider, choose golder-gateway at the top of the picker, paste the key, and press Enter. Golder saves it, switches to golder-gateway, and uses deepseek-v4.1-flash.',
     envHint: 'You can also set GOLDER_GATEWAY_API_KEY="<your-key>" before launching Golder.',
     proxyHint: 'Mainland China users need to route golder-gateway through a proxy (set GOLDER_PROXY or run /proxy url http://127.0.0.1:7897), then run /proxy golder-gateway on.',
     videoTitle: 'golder-gateway trial key · /provider',
